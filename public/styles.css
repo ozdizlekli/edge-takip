@@ -1153,3 +1153,48 @@ dialog::backdrop {
 .adv-filters{flex-basis:100%}.adv-filters summary{cursor:pointer;font-size:.85rem;margin:4px 0}
 .adv-inner{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding-top:6px}
 .task-deps-line{display:none}
+
+/* 14 sprint, kabul kriterleri, Secure Update kapıları ve gerçek efor kalibrasyonu */
+.sprint-plan-block {
+  margin: 1rem 0 1.25rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.sprint-plan-block h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+}
+.sprint-row-active {
+  background: rgba(15, 118, 110, 0.08);
+}
+.sprint-cap-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.criteria-list {
+  margin: 0;
+  padding-inline-start: 1.1rem;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+}
+.dod-grid {
+  display: grid;
+  gap: 0.65rem;
+  background: var(--surface-2, rgba(127, 127, 127, 0.06));
+  padding: 0.75rem;
+  border-radius: 10px;
+}
+.dod-check {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.badge-dod {
+  background: #ecfdf5;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}

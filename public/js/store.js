@@ -231,7 +231,10 @@
 
       this.state.activeMemberId = this.getLocalActiveMember();
       this.writeLocalStorage(this.state);
-      if (this.migrated) await this.persist();
+      if (this.migrated) {
+        this.migrated = false;
+        await this.persist();
+      }
       this.notify({ type: 'init' });
       this.startLivePolling();
     }
@@ -269,7 +272,16 @@
         const live = new Map((raw.tasks || []).map((t) => [t.id, t]));
         base.tasks.forEach((t) => {
           const o = live.get(t.id);
-          if (o) { t.status = o.status || t.status; if (o.comments) t.comments = o.comments; if (o.actualHours != null) t.actualHours = o.actualHours; }
+          if (o) {
+            t.status = o.status || t.status;
+            if (o.comments) t.comments = o.comments;
+            if (o.actualHours != null) t.actualHours = o.actualHours;
+            if (o.points != null) t.points = o.points;
+            if (o.acceptanceDone != null) t.acceptanceDone = o.acceptanceDone;
+            if (o.reviewDone != null) t.reviewDone = o.reviewDone;
+            if (o.reviewerId) t.reviewerId = o.reviewerId;
+            if (o.evidenceNote) t.evidenceNote = o.evidenceNote;
+          }
         });
         base.activityLog = [{ id: `LOG-${Date.now()}-mig`, timestamp: new Date().toISOString(), actorId: 'sila', type: 'system', message: 'Sprint planı v2 yüklendi: 62 görev, 14 sprint, dengeli görev dağılımı ve Secure Update görevleri. Mevcut durumlar korundu.' }, ...(raw.activityLog || [])];
         this.migrated = true;

@@ -6,37 +6,37 @@
       id: 'sila',
       name: 'Zehra Sıla Özdizlekli',
       shortName: 'Sıla',
-      role: 'Mimari Çekirdek, Quorum/Fencing, Docker/netem & Donanım Entegrasyonu',
+      role: 'Veri Hazırlama/Doğrulama, Senkronizasyon & Ağ/Simülasyon Altyapısı',
       color: '#0f766e',
       bgSoft: '#ccfbf1',
       borderColor: '#14b8a6',
       initials: 'ZS',
       focusSummary:
-        'Ek-1’deki Docker fencing ön çalışmasını temel alarak hibrit koordinatör çekirdeğini, quorum/epoch/fencing kurallarını, 4–8 düğümlü tc/netem hata enjeksiyon ortamını ve ARM SBC + 3× ESP32-C6 fiziksel entegrasyonunu yönetir.',
+        'Birincil odak: Veri hazırlama/doğrulama (G-1.5), içerik adresli blok deposu ve Docker/tc-netem simülasyon altyapısı. Paylaşılan sorumluluklar: Quorum/fencing çapraz geliştirmesi; Secure Update indirme/staging; fiziksel prototip entegrasyonu.',
     },
     {
       id: 'hilal',
       name: 'Hilal Ay',
       shortName: 'Hilal',
-      role: 'Görev Yaşam Döngüsü, δ-CRDT Senkronizasyon & PQC/PKI/CRL Güvenliği',
+      role: 'Task Lifecycle, Middleware Sözleşmeleri, Görev Sahipliği & Güvenlik Mimarisi',
       color: '#4338ca',
       bgSoft: '#e0e7ff',
       borderColor: '#6366f1',
       initials: 'HA',
       focusSummary:
-        'Görev yaşam döngüsü ve rutin idempotency kurallarını, δ-CRDT + olay günlüğü + içerik adresli blok deposunu ve çevrimdışı kök CA + imzalı CRL + ML-KEM/ML-DSA TLS oturum sürdürme katmanını geliştirir.',
+        'Birincil odak: Task lifecycle, middleware sözleşmeleri, görev sahipliği (G-2.1/G-2.3) ve PKI/PQC güvenlik mimarisi. Paylaşılan sorumluluklar: δ-CRDT/event log tasarım incelemesi; Secure Update imza/sürüm güvenliği; bütünleşik testler.',
     },
     {
       id: 'fatmanur',
       name: 'Fatmanur Bulut',
       shortName: 'Fatmanur',
-      role: 'WfBench/Alibaba İş Yükü, Atama Algoritmaları (H1/H2), İstatistik & HDC',
+      role: 'Görev Atama Algoritmaları, Maliyet Modeli, İş Yükü & Deneysel Karşılaştırma',
       color: '#b45309',
       bgSoft: '#fef3c7',
       borderColor: '#f59e0b',
       initials: 'FB',
       focusSummary:
-        'WfBench ve Alibaba Cluster Trace 2018 iş yükü boru hattını, kısa bağlantı uyarlanabilir aktarımını (H2), Statik/Greedy/HEFT/CBBA/CC-OPI ve önerilen görev atama yöntemini (H1), 30 tekrarlı istatistiği ve İP 7 HDC tahminini yürütür.',
+        'Birincil odak: Görev atama algoritmaları (H1), kaynak/bağlantı maliyet modeli (H2), WfBench/Alibaba iş yükü ve 30 tekrarlı deneysel karşılaştırma. Paylaşılan sorumluluklar: Veri iş yükü doğrulama; PQC ve Secure Update kaynak/performans ölçümleri; H1/H2/HDC analizine katkı.',
     },
   ];
 
@@ -150,6 +150,11 @@
         topic: 'Ekip İş Bölümündeki Boşluk',
         originalDoc: 'Her iki belgede de 3.1 İş-Zaman Çizelgesi yalnızca İP bazında isim listeliyor (çoğu İP’de herkes yazılmış); kimin hangi modülü kodlayacağı, paralellik ve bağımlılık sırası belirtilmemiş.',
         advisorDoc: 'Bu paneldeki iş bölümü, TÜBİTAK tablosundaki İP eşleşmelerini bozmadan 3 kişiye (Sıla, Hilal, Fatmanur) net modül sahipliği, sıralı kritik yol ve paralel akışlar tanımlar.',
+      },
+      {
+        topic: '14 Sprintlik Revizyon, Eş İnceleme & Secure Update',
+        originalDoc: '23 ana görevde tek kişilik sahiplik ağırlıklıydı; veri kalite kapısı ve Secure Update ayrı işler olarak izlenmiyordu.',
+        advisorDoc: 'G-1.1–G-7.3 kodları korunarak çapraz inceleme alt görevleri (a/b), G-1.5 veri kalite kapısı ve G-5.5/G-5.6/G-6.4 Secure Update görevleri eklenip 14 sprinte (28 hafta, ~5 puan/kişi/sprint) dengelendi.',
       },
     ],
     hypotheses: [
@@ -1601,10 +1606,86 @@
     };
   }
 
+  const SPRINT_PLAN = [
+    { sprintNo: 1, phase: 'İP 1', weeks: 'Hafta 1–2', scope: 'G-1.1 mimari/mesaj şeması başlangıcı; G-1.2 güvenlik ve veri modeli; G-1.3 ham iş yükü incelemesi; G-1.5 veri kalite kuralları başlangıcı', gate: 'Üç veri kaynağı/şema alanı üzerinde uzlaşma; veri kalite kontrol listesi; modül sözleşmelerinin taslağı.' },
+    { sprintNo: 2, phase: 'İP 1', weeks: 'Hafta 3–4', scope: 'G-1.3 iş yükü boru hattı/pilot; G-1.4 algoritma karşılaştırma planı; G-1.5 validated dataset ilk sürümü; G-1.1/G-1.2 tasarım kapatma', gate: 'Doğrulanmış ilk workload, sentetik bilinen-sonuç testleri ve onaylı mimari/veri sözleşmesi.' },
+    { sprintNo: 3, phase: 'İP 2', weeks: 'Hafta 5–6', scope: 'G-2.1 task lifecycle/yerel teklif/idempotency; G-2.2 quorum/lease/epoch tasarımı ve ilk uygulama', gate: 'Görev yaşam döngüsü ve sahiplik protokolünün ilk uçtan uca taslağı.' },
+    { sprintNo: 4, phase: 'İP 2', weeks: 'Hafta 7–8', scope: 'G-2.2 fencing tamamlaması; G-2.3 coordinator loss/partition testleri; G-2.1 entegrasyon ve hata testleri', gate: 'Ağ bölünmesinde rutin ve kritik görev davranışlarının doğrulanması.' },
+    { sprintNo: 5, phase: 'İP 3', weeks: 'Hafta 9–10', scope: 'G-3.1 δ-CRDT/event log; G-3.2 blok deposu tasarımı; G-3.3 aktarım politikası gereksinimleri', gate: 'Görev durumu, event ve blob veri tiplerinin ayrılması; senkronizasyon prototipi.' },
+    { sprintNo: 6, phase: 'İP 3', weeks: 'Hafta 11–12', scope: 'G-3.2 parçalı aktarım/hash; G-3.3 H2 politikaları; G-3.1 çakışma ve yeniden katılım testleri', gate: 'Kısa temas penceresinde eksik girdiyi önceliklendiren ilk deney.' },
+    { sprintNo: 7, phase: 'İP 4', weeks: 'Hafta 13–14', scope: 'G-4.1 Docker/netem; G-4.2 referans algoritmalar; G-4.3 özgün atama modelinin ilk sürümü', gate: 'Aynı workload/trace ile tekrarlanabilir algoritma ve ağ simülasyonu.' },
+    { sprintNo: 8, phase: 'İP 4', weeks: 'Hafta 15–16', scope: 'G-4.2 algoritma karşılaştırması; G-4.3 H1 ve ablasyon; G-4.1 hata senaryoları', gate: 'H1 için ilk karşılaştırmalı sonuçlar ve ölçüm kayıtları.' },
+    { sprintNo: 9, phase: 'İP 5', weeks: 'Hafta 17–18', scope: 'G-5.1 CA/sertifika/CRL; G-5.2 klasik/hibrit/PQC prototipi; G-5.5 Secure Update tasarımı', gate: 'Kimlik doğrulama ve imzalı update paket sözleşmesi.' },
+    { sprintNo: 10, phase: 'İP 5', weeks: 'Hafta 19–20', scope: 'G-5.2/G-5.4 PQC ölçümleri; G-5.3 donanım köprüsü hazırlığı; G-5.6 update dağıtım simülasyonu', gate: 'PQC maliyet verileri ve kesintili ağda paket indirme/staging prototipi.' },
+    { sprintNo: 11, phase: 'İP 6', weeks: 'Hafta 21–22', scope: 'G-6.1 entegrasyon; G-6.2 deney koşucusu; G-6.4 update kurulum/rollback testleri; G-5.3 fiziksel bağlantı hazırlığı', gate: '4–8 node üzerinde bütünleşik middleware ve update testleri.' },
+    { sprintNo: 12, phase: 'İP 6', weeks: 'Hafta 23–24', scope: 'G-6.1 hata/saldırı senaryoları; G-6.2 H1/H2/H3 tekrarları; G-6.4 anti-rollback/health-check doğrulaması', gate: 'Ana hipotezler için simülasyon sonuçları; fiziksel test geçiş kararı.' },
+    { sprintNo: 13, phase: 'İP 6 / İP 7', weeks: 'Hafta 25–26', scope: 'G-5.3 ve G-6.3 fiziksel prototip; G-7.2 ikincil ölçek simülasyonu; G-7.1 HDC yalnızca ana testler hazırsa', gate: 'SBC + ESP32-C6 fiziksel doğrulaması; ölçek/HDC ek sonuçları.' },
+    { sprintNo: 14, phase: 'İP 7', weeks: 'Hafta 27–28', scope: 'G-6.2 sonuçların son analizi; G-7.3 açık kaynak paketi/rapor/bildiri; eksik fiziksel ve simülasyon tekrarları', gate: 'Tekrarlanabilir yayın paketi, sonuç raporu, demo ve kapanış.' },
+  ];
+
+  const DATA_QUALITY_CRITERIA = [
+    { name: 'Schema', detail: 'Zorunlu alanlar, tipler, birimler ve geçerli aralıklar kontrol edilir.' },
+    { name: 'Missing / Duplicate', detail: 'Eksik ve mükerrer kayıtlar sayılır; silme/düzeltme politikası kaydedilir.' },
+    { name: 'Zaman Tutarlılığı', detail: 'Başlangıç/bitiş, süre, zaman damgası ve sıralama tutarlılığı kontrol edilir.' },
+    { name: 'DAG Doğruluğu', detail: 'Bağımlılık referansları geçerli olmalı; döngü olmamalı; öncül tamamlanmadan ardıl çalıştırılmamalı.' },
+    { name: 'Kaynak & Girdi', detail: 'CPU/RAM gereksinimleri, girdi boyutu ve girdinin node üzerindeki konumu açık olmalı.' },
+    { name: 'Hash & Sürüm', detail: 'Ham veri, dönüştürülmüş veri ve deney workload sürümleri izlenebilir olmalı.' },
+    { name: 'Reproducibility', detail: 'Aynı veri sürümü ve konfigürasyonla deney yeniden çalıştırılabilmeli.' },
+    { name: 'System Correctness', detail: 'Yanlış atama, duplicate execution, stale result kabulü ve tutarsız state ayrı ölçülür.' },
+  ];
+
+  const SECURE_UPDATE_GATES = [
+    { scenario: 'Geçerli imza ve hash', expected: 'Paket kabul edilir; hedef/sürüm uyumluluğu kontrol edilir.', stage: 'Docker → fiziksel' },
+    { scenario: 'İmza/hash bozuk', expected: 'Paket kurulumdan önce reddedilir.', stage: 'Docker → fiziksel' },
+    { scenario: 'İndirme sırasında ağ kesintisi', expected: 'Kısmi paket çalıştırılmaz; güvenli devam veya yeniden indirme yapılır.', stage: 'Docker → fiziksel' },
+    { scenario: 'Kurulum/sağlık kontrolü başarısız', expected: 'Önceki çalışan sürüm korunur/geri alınır.', stage: 'Simülasyon → gerçek güç kesintisi' },
+    { scenario: 'Eski sürüme dönüş saldırısı', expected: 'Politika izin vermiyorsa downgrade reddedilir.', stage: 'Docker → fiziksel' },
+    { scenario: 'Disk/flash yetersizliği', expected: 'Kurulum güvenli biçimde başlamaz veya durur.', stage: 'Kaynak limitli simülasyon → fiziksel' },
+    { scenario: 'Çoklu node update', expected: 'Dağıtım kaynak ve bağlantı durumuna göre kontrollü yapılır.', stage: 'Docker → fiziksel' },
+  ];
+
+  const SPRINT_DOD_RHYTHM = {
+    balancingRules: [
+      { rule: 'Tek sorumlu ve bağımsız alt görevler', detail: 'Her kritik işte bir kişi işi yürütür; ikinci kişi tasarım, kod inceleme veya test katkısı verir.' },
+      { rule: 'Sprint kapasitesi (~5 puan hedefi)', detail: 'Kişi başına her sprintte yaklaşık 5 puan hedeflenir (ör. 3 puan geliştirme/araştırma, 2 puan test/doğrulama).' },
+      { rule: 'Ağır işlerin bölünmesi', detail: 'Quorum/fencing, PQC, algoritma/ablasyon, fiziksel prototip ve final raporu tek kişiye bırakılmaz.' },
+      { rule: 'Çapraz inceleme', detail: 'Her sprintte en az bir modül başka bir ekip üyesi tarafından incelenir.' },
+      { rule: 'Gerçek eforla kalibrasyon', detail: 'İlk iki sprintte saat/efor kaydı tutulur; puanlar gerçek zorluğa göre yeniden ayarlanır.' },
+    ],
+    rhythm: [
+      { day: '1. gün', activity: 'Planning: görev, bağımlılık, kabul kriteri ve puan tahmini.' },
+      { day: '2–8. gün', activity: 'Paralel geliştirme; kısa günlük eşgüdüm; arayüz/sözleşme değişikliklerini paylaşma.' },
+      { day: '9–10. gün', activity: 'Entegrasyon ve çapraz code review.' },
+      { day: '11–12. gün', activity: 'Birim, entegrasyon, simülasyon ve hata düzeltme.' },
+      { day: '13. gün', activity: 'Ölçüm, sonuç kaydı ve veri/konfigürasyon sürümünü sabitleme.' },
+      { day: '14. gün', activity: 'Demo, sprint review, retrospektif ve sonraki sprint kapasite planı.' },
+    ],
+    dodChecklist: [
+      'Her görev için kabul kriteri ve test kanıtı bulunmalı.',
+      'Bir başka ekip üyesi kodu/tasarımı incelemeli.',
+      'Test ve dokümantasyon iş puanına dahil edilmeli.',
+      'Bir kişi gecikirse diğerleri otomatik sınırsız ek iş üstlenmemeli; kapsam/öncelik birlikte yeniden planlanmalı.',
+      'Her sprint sonunda kişi bazında planlanan puan, gerçekleşen puan ve harcanan süre karşılaştırılmalı.',
+    ],
+  };
+
+  const REVISION_RISKS = [
+    'G-1.5, G-5.5, G-5.6 ve G-6.4 bağımlılıkları ve kapsamı ekipçe ve danışmanla (TÜBİTAK önerisi uyumu açısından) teyit edilmelidir.',
+    'Linux middleware güncellemesi ile ESP32-C6 firmware OTA güncellemesi aynı şey değildir; ESP32 bootloader, OTA partition, imza ve rollback desteği ayrıca incelenmelidir. Docker simülasyonu gerçek flash/güç kesintisini kanıtlamaz.',
+    'Fiziksel cihaz temini gecikirse simülasyon devam eder; fiziksel testler öncelikli temel senaryolarla sınırlandırılır.',
+    'HDC (G-7.1) ve 20–50 düğümlü ölçek analizi (G-7.2) ikincil işlerdir; H1/H2/H3, veri doğruluğu ve fiziksel doğrulama önceliklidir.',
+    '14 × 2 haftalık sprint planı 28 haftadır (~196 gün); 7 aylık (210 gün) takvimde entegrasyon, danışman geri bildirimi ve donanım erişimi için tampon bırakılmalıdır.',
+  ];
+
   global.EdgeTrackerSeed = {
     MEMBERS,
     WORK_PACKAGES,
     DOC_COMPARISON,
+    SPRINT_PLAN,
+    DATA_QUALITY_CRITERIA,
+    SECURE_UPDATE_GATES,
+    SPRINT_DOD_RHYTHM,
+    REVISION_RISKS,
     createInitialProjectState,
   };
 })(window);

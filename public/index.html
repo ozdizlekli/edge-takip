@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TÜBİTAK 2209-A İş Bölümü ve İlerleme Paneli | Kesintili Edge</title>
-  <link rel="stylesheet" href="styles.css?v=3">
-  <link rel="stylesheet" href="mobile.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="mobile.css?v=4">
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Ana içeriğe geç</a>
@@ -59,7 +59,7 @@
           <h3>Ağırlıklı İlerleme (TÜBİTAK İP)</h3>
           <div class="kpi-value-row">
             <strong id="kpi-weighted-pct" class="kpi-number">%0</strong>
-            <span id="kpi-task-count" class="kpi-sub">0 / 22 görev</span>
+            <span id="kpi-task-count" class="kpi-sub">0 / 62 görev</span>
           </div>
           <label for="overall-progress" class="visually-hidden">Genel proje ilerlemesi</label>
           <progress id="overall-progress" value="0" max="100"></progress>
@@ -198,6 +198,7 @@
             </div>
           </div>
           <div id="ip-progress-cards" class="ip-progress-grid"></div>
+          <div id="sprint-plan-container" class="sprint-plan-block"></div>
           <div id="gantt-container" class="gantt-scroll"></div>
         </div>
       </div>
@@ -238,6 +239,26 @@
             <article class="info-box">
               <h3>TÜBİTAK 2209-A Bütçe Planı (11.700 / 12.000 TL)</h3>
               <div id="budget-table-container"></div>
+            </article>
+
+            <article class="info-box">
+              <h3>Veri Doğruluğu Kabul Kriterleri (8 Kapı)</h3>
+              <div id="data-quality-container"></div>
+            </article>
+
+            <article class="info-box">
+              <h3>Secure Update Simülasyon &amp; Fiziksel Test Kapıları</h3>
+              <div id="secure-update-gates-container"></div>
+            </article>
+
+            <article class="info-box">
+              <h3>Sprint Ritim, 5 Puan Kapasite &amp; Definition of Done</h3>
+              <div id="sprint-dod-container"></div>
+            </article>
+
+            <article class="info-box">
+              <h3>Riskler &amp; Karar Gerektiren Noktalar</h3>
+              <div id="revision-risks-container"></div>
             </article>
           </div>
         </div>
@@ -412,11 +433,11 @@
 
   <div id="live-announcer" class="visually-hidden" role="status" aria-live="polite"></div>
 
-  <script defer src="js/sync-config.js?v=3"></script>
-  <script defer src="js/seed-data.js?v=3"></script>
-  <script defer src="js/dates.js?v=3"></script>
-  <script defer src="js/store.js?v=3"></script>
-  <script defer src="js/pdf-export.js?v=3"></script>
-  <script defer src="js/app.js?v=3"></script>
+  <script defer src="js/sync-config.js?v=4"></script>
+  <script defer src="js/seed-data.js?v=4"></script>
+  <script defer src="js/dates.js?v=4"></script>
+  <script defer src="js/store.js?v=4"></script>
+  <script defer src="js/pdf-export.js?v=4"></script>
+  <script defer src="js/app.js?v=4"></script>
 </body>
 </html>

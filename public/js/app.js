@@ -1,7 +1,16 @@
 (function (global) {
   'use strict';
 
-  const { MEMBERS, WORK_PACKAGES, DOC_COMPARISON } = global.EdgeTrackerSeed;
+  const {
+    MEMBERS,
+    WORK_PACKAGES,
+    DOC_COMPARISON,
+    SPRINT_PLAN,
+    DATA_QUALITY_CRITERIA,
+    SECURE_UPDATE_GATES,
+    SPRINT_DOD_RHYTHM,
+    REVISION_RISKS,
+  } = global.EdgeTrackerSeed;
   const { ProjectStore } = global.EdgeTrackerStore;
   const {
     getTodayIsoDate,
@@ -78,6 +87,7 @@
     els.depsGraphContainer = document.getElementById('deps-graph-container');
     els.depsInspector = document.getElementById('deps-inspector');
     els.ipProgressCards = document.getElementById('ip-progress-cards');
+    els.sprintPlanContainer = document.getElementById('sprint-plan-container');
     els.ganttContainer = document.getElementById('gantt-container');
     els.requestsList = document.getElementById('requests-list');
     els.activityLogList = document.getElementById('activity-log-list');
@@ -85,6 +95,10 @@
     els.docComparisonGrid = document.getElementById('doc-comparison-grid');
     els.workloadBalanceTable = document.getElementById('workload-balance-table');
     els.budgetTableContainer = document.getElementById('budget-table-container');
+    els.dataQualityContainer = document.getElementById('data-quality-container');
+    els.secureUpdateGatesContainer = document.getElementById('secure-update-gates-container');
+    els.sprintDodContainer = document.getElementById('sprint-dod-container');
+    els.revisionRisksContainer = document.getElementById('revision-risks-container');
     els.detailDialog = document.getElementById('task-detail-dialog');
     els.detailTaskCode = document.getElementById('detail-task-code');
     els.detailDialogTitle = document.getElementById('detail-dialog-title');
@@ -828,6 +842,16 @@
     }
   }
 
+  function getTaskPoints(task) {
+    if (task.points != null && Number.isFinite(Number(task.points))) {
+      return Number(task.points);
+    }
+    const hrs = Number(task.effortHours || 12);
+    if (hrs <= 10) return 2;
+    if (hrs <= 20) return 3;
+    return 4;
+  }
+
   function renderTimeline(state) {
     const { ipStats } = computeWeightedProgress(state.tasks);
 
@@ -851,6 +875,48 @@
       ]),
     );
     els.ipProgressCards.replaceChildren(...ipCards);
+
+    if (els.sprintPlanContainer && Array.isArray(SPRINT_PLAN)) {
+      const curSprint = currentSprint(state);
+      const sprintRows = SPRINT_PLAN.map((sp) => {
+        const spTasks = state.tasks.filter((t) => t.sprintStart && t.sprintStart <= sp.sprintNo && sp.sprintNo <= t.sprintEnd);
+        const doneInSp = spTasks.filter((t) => t.status === 'tamamlandi').length;
+        const memberPills = MEMBERS.map((m) => {
+          const mTasks = spTasks.filter((t) => t.ownerId === m.id);
+          const pts = mTasks.reduce((sum, t) => sum + getTaskPoints(t), 0);
+          const actual = mTasks.reduce((sum, t) => sum + Number(t.actualHours || 0), 0);
+          const label = actual > 0 ? `${m.shortName}: ${mTasks.length}g · ${pts}p (${actual}s)` : `${m.shortName}: ${mTasks.length}g · ${pts}p`;
+          return el('span', { className: 'pill', style: { background: m.bgSoft, color: m.color } }, label);
+        });
+        return el('tr', { className: sp.sprintNo === curSprint ? 'sprint-row-active' : '' }, [
+          el('td', {}, [
+            el('strong', {}, `Sprint ${sp.sprintNo}`),
+            sp.sprintNo === curSprint ? el('span', { className: 'pill pill-accent', style: { marginInlineStart: '0.35rem' } }, 'Aktif') : null,
+          ]),
+          el('td', {}, `${sp.phase} (${sp.weeks})`),
+          el('td', {}, `${doneInSp}/${spTasks.length}`),
+          el('td', {}, el('div', { className: 'sprint-cap-pills' }, memberPills)),
+          el('td', {}, sp.scope),
+          el('td', {}, sp.gate),
+        ]);
+      });
+
+      els.sprintPlanContainer.replaceChildren(
+        el('h3', {}, '14 Sprintlik Yerleşim (28 Hafta) & Kişi Başı ~5 Puan Kapasite / Efor Kalibrasyonu'),
+        el('p', { className: 'muted-text', style: { marginBlockEnd: '0.5rem' } }, 'Her sprint 2 haftadır; ilk iki sprintte görev detayından gerçek saat/puan kaydı tutularak kapasite kalibre edilir.'),
+        el('table', { className: 'clean-table' }, [
+          el('thead', {}, el('tr', {}, [
+            el('th', { scope: 'col' }, 'Sprint'),
+            el('th', { scope: 'col' }, 'Faz / Hafta'),
+            el('th', { scope: 'col' }, 'Durum'),
+            el('th', { scope: 'col' }, 'Kişi Yükü (Görev · Puan · Gerçek Saat)'),
+            el('th', { scope: 'col' }, 'Paralel Çalışma Kapsamı'),
+            el('th', { scope: 'col' }, 'Sprint Sonu Kapı / Çıktı'),
+          ])),
+          el('tbody', {}, sprintRows),
+        ]),
+      );
+    }
 
     const sortedTasks = safeToSorted(state.tasks, (a, b) => a.startDay - b.startDay || a.ipNo - b.ipNo);
     const rows = sortedTasks.map((task) => {
@@ -997,17 +1063,19 @@
     const balanceRows = MEMBERS.map((m) => {
       const owned = state.tasks.filter((t) => t.ownerId === m.id);
       const hours = owned.reduce((s, t) => s + Number(t.effortHours || 0), 0);
+      const actualHours = owned.reduce((s, t) => s + Number(t.actualHours || 0), 0);
+      const totalPts = owned.reduce((s, t) => s + getTaskPoints(t), 0);
       const pct = Math.round((hours / totalAllHours) * 100);
       return el('tr', {}, [
         el('td', {}, el('strong', { style: { color: m.color } }, m.name)),
-        el('td', {}, `${owned.length} görev`),
-        el('td', {}, `${hours} saat (%${pct})`),
-        el('td', {}, m.role),
+        el('td', {}, `${owned.length} görev (${totalPts} puan)`),
+        el('td', {}, `${hours}s plan / ${actualHours}s gerçek (%${pct})`),
+        el('td', {}, m.focusSummary || m.role),
       ]);
     });
     els.workloadBalanceTable.replaceChildren(
       el('table', { className: 'clean-table' }, [
-        el('thead', {}, el('tr', {}, [el('th', { scope: 'col' }, 'Ekip Üyesi'), el('th', { scope: 'col' }, 'Görev'), el('th', { scope: 'col' }, 'Efor Payı'), el('th', { scope: 'col' }, 'Ana Sorumluluk Alanı')])),
+        el('thead', {}, el('tr', {}, [el('th', { scope: 'col' }, 'Ekip Üyesi'), el('th', { scope: 'col' }, 'Görev & Puan'), el('th', { scope: 'col' }, 'Plan / Gerçek Efor'), el('th', { scope: 'col' }, 'Birincil & Paylaşılan Odak')])),
         el('tbody', {}, balanceRows),
       ]),
     );
@@ -1032,6 +1100,41 @@
         el('tbody', {}, budgetRows),
       ]),
     );
+
+    if (els.dataQualityContainer && Array.isArray(DATA_QUALITY_CRITERIA)) {
+      els.dataQualityContainer.replaceChildren(
+        el('ul', { className: 'criteria-list' }, DATA_QUALITY_CRITERIA.map((c) => el('li', {}, [el('strong', {}, `${c.name}: `), c.detail]))),
+      );
+    }
+
+    if (els.secureUpdateGatesContainer && Array.isArray(SECURE_UPDATE_GATES)) {
+      els.secureUpdateGatesContainer.replaceChildren(
+        el('table', { className: 'clean-table' }, [
+          el('thead', {}, el('tr', {}, [el('th', { scope: 'col' }, 'Test Durumu'), el('th', { scope: 'col' }, 'Beklenen Davranış'), el('th', { scope: 'col' }, 'Önce / Sonra')])),
+          el('tbody', {}, SECURE_UPDATE_GATES.map((g) => el('tr', {}, [el('td', {}, el('strong', {}, g.scenario)), el('td', {}, g.expected), el('td', {}, g.stage)]))),
+        ]),
+      );
+    }
+
+    if (els.sprintDodContainer && SPRINT_DOD_RHYTHM) {
+      els.sprintDodContainer.replaceChildren(
+        el('h4', { style: { margin: '0 0 0.35rem', fontSize: '0.88rem' } }, 'Dengeleme Kuralları'),
+        el('ul', { className: 'criteria-list', style: { marginBlockEnd: '0.75rem' } }, SPRINT_DOD_RHYTHM.balancingRules.map((r) => el('li', {}, [el('strong', {}, `${r.rule}: `), r.detail]))),
+        el('h4', { style: { margin: '0 0 0.35rem', fontSize: '0.88rem' } }, '14 Günlük Ekip Ritmi'),
+        el('table', { className: 'clean-table', style: { marginBlockEnd: '0.75rem' } }, [
+          el('thead', {}, el('tr', {}, [el('th', { scope: 'col' }, 'Zaman'), el('th', { scope: 'col' }, 'Faaliyet')])),
+          el('tbody', {}, SPRINT_DOD_RHYTHM.rhythm.map((r) => el('tr', {}, [el('td', {}, el('strong', {}, r.day)), el('td', {}, r.activity)]))),
+        ]),
+        el('h4', { style: { margin: '0 0 0.35rem', fontSize: '0.88rem' } }, 'Definition of Done (DoD) Kuralları'),
+        el('ul', { className: 'criteria-list' }, SPRINT_DOD_RHYTHM.dodChecklist.map((d) => el('li', {}, d))),
+      );
+    }
+
+    if (els.revisionRisksContainer && Array.isArray(REVISION_RISKS)) {
+      els.revisionRisksContainer.replaceChildren(
+        el('ul', { className: 'criteria-list' }, REVISION_RISKS.map((r) => el('li', {}, r))),
+      );
+    }
   }
 
   function moveTaskStatus(taskId, nextStatus) {
@@ -1261,11 +1364,126 @@
       );
     });
 
+    const actualHoursInput = el('input', {
+      type: 'number',
+      id: 'detail-actual-hours',
+      min: '0',
+      max: '300',
+      step: '0.5',
+      value: task.actualHours != null ? String(task.actualHours) : '',
+      placeholder: `Plan: ${task.effortHours || 0}s`,
+    });
+    const pointsInput = el('input', {
+      type: 'number',
+      id: 'detail-points-input',
+      min: '1',
+      max: '20',
+      step: '1',
+      value: String(getTaskPoints(task)),
+    });
+    const acceptanceCheck = el('input', {
+      type: 'checkbox',
+      id: 'detail-acceptance-check',
+      checked: Boolean(task.acceptanceDone),
+    });
+    const reviewCheck = el('input', {
+      type: 'checkbox',
+      id: 'detail-review-check',
+      checked: Boolean(task.reviewDone),
+    });
+    const reviewerSelect = el(
+      'select',
+      { id: 'detail-reviewer-select' },
+      [
+        el('option', { value: '' }, 'İnceleyen seçilmedi'),
+        ...MEMBERS.filter((m) => m.id !== task.ownerId).map((m) =>
+          el('option', { value: m.id, selected: task.reviewerId === m.id }, m.name),
+        ),
+      ],
+    );
+    const evidenceInput = el('input', {
+      type: 'text',
+      id: 'detail-evidence-input',
+      value: task.evidenceNote || '',
+      placeholder: 'Örn: pytest geçti / PR #4 / schema doğrulama çıktısı',
+    });
+    const calibrationForm = el(
+      'form',
+      {
+        className: 'dod-grid',
+        onSubmit: (e) => {
+          e.preventDefault();
+          const actualVal = actualHoursInput.value.trim();
+          const parsedActual = actualVal === '' ? null : Math.max(0, Number(actualVal));
+          const parsedPoints = Math.max(1, Math.min(20, Number(pointsInput.value || getTaskPoints(task))));
+          const acc = acceptanceCheck.checked;
+          const rev = reviewCheck.checked;
+          const revId = reviewerSelect.value;
+          const evNote = evidenceInput.value.trim();
+          const actorId = state.activeMemberId === 'all' ? task.ownerId : state.activeMemberId;
+
+          store.update(
+            (draft) => {
+              const t = draft.tasks.find((item) => item.id === task.id);
+              if (!t) return;
+              t.actualHours = parsedActual;
+              t.points = parsedPoints;
+              t.acceptanceDone = acc;
+              t.reviewDone = rev;
+              t.reviewerId = revId;
+              t.evidenceNote = evNote;
+            },
+            {
+              actorId,
+              type: 'calibration',
+              message: `${task.id} efor/DoD güncellendi: ${parsedPoints} puan${parsedActual != null ? `, ${parsedActual}s gerçek` : ''}${acc ? ', test/kabul ✓' : ''}${rev ? ', eş inceleme ✓' : ''}.`,
+            },
+          );
+          announce(`${task.id} efor ve DoD bilgileri kaydedildi.`);
+        },
+      },
+      [
+        el('div', { className: 'form-row two-col' }, [
+          el('div', { className: 'field' }, [
+            el('label', { for: 'detail-actual-hours' }, `Gerçekleşen Süre (saat · plan ${task.effortHours || 0}s)`),
+            actualHoursInput,
+          ]),
+          el('div', { className: 'field' }, [
+            el('label', { for: 'detail-points-input' }, 'Sprint Puanı (Hedef ~5p/kişi/sprint)'),
+            pointsInput,
+          ]),
+        ]),
+        el('label', { className: 'dod-check', for: 'detail-acceptance-check' }, [
+          acceptanceCheck,
+          el('span', {}, 'Kabul kriteri ve test kanıtı hazır'),
+        ]),
+        el('label', { className: 'dod-check', for: 'detail-review-check' }, [
+          reviewCheck,
+          el('span', {}, 'Çapraz inceleme (başka ekip üyesi review) tamamlandı'),
+        ]),
+        el('div', { className: 'form-row two-col' }, [
+          el('div', { className: 'field' }, [
+            el('label', { for: 'detail-reviewer-select' }, 'İnceleyen Ekip Üyesi'),
+            reviewerSelect,
+          ]),
+          el('div', { className: 'field' }, [
+            el('label', { for: 'detail-evidence-input' }, 'Test / DoD Kanıt Notu'),
+            evidenceInput,
+          ]),
+        ]),
+        el('div', { className: 'status-btn-group' }, [
+          el('button', { type: 'submit', className: 'btn btn-primary btn-sm' }, 'Efor & DoD Kaydet'),
+        ]),
+      ],
+    );
+
     els.detailDialogBody.replaceChildren(
       el('div', { className: 'task-meta-row' }, [
         el('span', { className: 'pill', style: { background: owner.bgSoft, color: owner.color } }, `Sorumlu: ${owner.name}`),
         el('span', { className: 'pill pill-muted' }, `${formatShortTurkishDate(sched.startIso)} → ${formatShortTurkishDate(sched.endIso)}`),
         el('span', { className: 'pill pill-accent' }, sched.remainingLabel.text),
+        el('span', { className: 'pill pill-muted' }, `${getTaskPoints(task)} puan`),
+        task.reviewDone ? el('span', { className: 'badge-mini badge-dod' }, 'Çapraz İnceleme ✓') : null,
         el('span', { className: `badge-mini ${task.executionType === 'paralel' ? 'badge-parallel' : 'badge-serial'}` }, task.executionType === 'paralel' ? 'Paralel Yürütülebilir' : 'Sıralı (Kritik Yol)'),
       ]),
       el('p', { style: { margin: '0' } }, task.description),
@@ -1273,6 +1491,10 @@
       el('section', { className: 'detail-section' }, [
         el('h2', {}, 'Durumu Taşı'),
         el('div', { className: 'status-btn-group' }, statusBtns),
+      ]),
+      el('section', { className: 'detail-section' }, [
+        el('h2', {}, 'Gerçek Efor Kalibrasyonu & Definition of Done (DoD)'),
+        calibrationForm,
       ]),
       el('section', { className: 'detail-section' }, [
         el('h2', {}, 'Bağımlılıklar'),
