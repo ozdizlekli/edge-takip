@@ -465,6 +465,7 @@
                 el('span', { className: 'task-id-group' }, [
                   el('span', {}, task.id),
                   el('span', { className: 'pill pill-muted' }, `İP ${task.ipNo}`),
+                  task.sprintStart ? el('span', { className: 'pill pill-muted' }, task.sprintStart === task.sprintEnd ? `Sprint ${task.sprintStart}` : `Sprint ${task.sprintStart}–${task.sprintEnd}`) : null,
                 ]),
                 el(
                   'span',
@@ -1112,7 +1113,7 @@
     const blockers = getBlockingDeps(task, taskMap);
     const dependents = state.tasks.filter((t) => (t.dependsOn || []).includes(task.id));
 
-    els.detailTaskCode.textContent = `${task.id} · İP ${task.ipNo} · ${task.hypothesis || 'Genel'}`;
+    els.detailTaskCode.textContent = `${task.id} · İP ${task.ipNo}${task.sprintStart ? ` · Sprint ${task.sprintStart}${task.sprintEnd !== task.sprintStart ? '–' + task.sprintEnd : ''}` : ''} · ${task.hypothesis || 'Genel'}`;
     els.detailDialogTitle.textContent = task.title;
 
     const statusBtns = STATUS_COLUMNS.map((col) =>
