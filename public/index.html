@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TÜBİTAK 2209-A İş Bölümü ve İlerleme Paneli | Kesintili Edge</title>
+  <title>Tez İş Bölümü ve İlerleme Paneli | Kesintili Edge</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="mobile.css?v=2">
 </head>
@@ -109,12 +109,19 @@
       <!-- Sekme 1: Görev Panosu -->
       <div id="panel-board" role="tabpanel" aria-labelledby="tab-board" tabindex="0" class="tab-panel">
         <div class="panel-surface">
+          <section id="today-panel" class="today-panel" aria-label="Benim Bugünüm"></section>
+          <div id="scope-bar" class="scope-bar" role="group" aria-label="Pano kapsamı">
+            <button type="button" class="btn btn-secondary btn-sm is-on" data-scope="sprint">Bu sprint</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-scope="mine">Benim görevlerim</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-scope="all">Tüm görevler</button>
+          </div>
           <search class="filter-bar">
             <form id="board-filter-form" class="filter-form">
               <div class="filter-field">
                 <label for="filter-search">Görev Ara</label>
                 <input type="search" id="filter-search" name="q" placeholder="Örn: fencing, CRDT, PQC, WfBench...">
               </div>
+              <details class="adv-filters"><summary>Gelişmiş filtre (kişi, İP, tip)</summary><div class="adv-inner">
               <div class="filter-field">
                 <label for="filter-member">Sorumlu Kişi</label>
                 <select id="filter-member" name="member">
@@ -145,6 +152,7 @@
                   <option value="paralel">Paralel Yürütülebilir</option>
                 </select>
               </div>
+              </div></details>
               <button type="button" id="btn-clear-filters" class="btn btn-ghost">Sıfırla</button>
             </form>
           </search>
