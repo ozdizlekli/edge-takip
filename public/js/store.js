@@ -231,6 +231,7 @@
 
       this.state.activeMemberId = this.getLocalActiveMember();
       this.writeLocalStorage(this.state);
+      if (this.migrated) await this.persist();
       this.notify({ type: 'init' });
       this.startLivePolling();
     }
@@ -264,6 +265,16 @@
     normalizeState(raw) {
       const { createInitialProjectState } = global.EdgeTrackerSeed;
       const base = createInitialProjectState(raw.projectStartDate || '2026-11-24');
+      if ((raw.version || 1) < base.version) {
+        const live = new Map((raw.tasks || []).map((t) => [t.id, t]));
+        base.tasks.forEach((t) => {
+          const o = live.get(t.id);
+          if (o) { t.status = o.status || t.status; if (o.comments) t.comments = o.comments; if (o.actualHours != null) t.actualHours = o.actualHours; }
+        });
+        base.activityLog = [{ id: `LOG-${Date.now()}-mig`, timestamp: new Date().toISOString(), actorId: 'sila', type: 'system', message: 'Sprint planı v2 yüklendi: 62 görev, 14 sprint, dengeli görev dağılımı ve Secure Update görevleri. Mevcut durumlar korundu.' }, ...(raw.activityLog || [])];
+        this.migrated = true;
+        return { ...base, projectStartDate: raw.projectStartDate || base.projectStartDate, requests: Array.isArray(raw.requests) ? cloneValue(raw.requests) : [], activeMemberId: this.getLocalActiveMember() };
+      }
       return {
         ...base,
         ...cloneValue(raw),
