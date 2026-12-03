@@ -205,6 +205,8 @@
     const cur = currentSprint(state);
     const sp = els.scopeBar && els.scopeBar.querySelector('[data-scope="sprint"]');
     if (sp) sp.textContent = `Bu sprint (Sprint ${cur})`;
+    const mb = els.scopeBar && els.scopeBar.querySelector('[data-scope="mine"]');
+    if (mb) mb.textContent = me === 'all' ? 'Benim görevlerim (önce kullanıcı seç)' : 'Benim görevlerim';
     if (me === 'all') {
       els.todayPanel.replaceChildren(el('p', { className: 'muted-text' }, 'Sağ üstten “Aktif Kullanıcı” seçersen sprintteki görevlerin, hemen başlayabileceklerin ve gelen taleplerin burada görünür.'));
       return;
