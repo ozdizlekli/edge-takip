@@ -70,6 +70,8 @@
     els.filterSearch = document.getElementById('filter-search');
     els.filterMember = document.getElementById('filter-member');
     els.filterIp = document.getElementById('filter-ip');
+    els.todayPanel = document.getElementById('today-panel');
+    els.scopeBar = document.getElementById('scope-bar');
     els.filterExec = document.getElementById('filter-exec');
     els.btnClearFilters = document.getElementById('btn-clear-filters');
     els.kanbanBoard = document.getElementById('kanban-board');
@@ -186,6 +188,45 @@
     };
   }
 
+  function todayItem(t, note) {
+    const o = getMember(t.ownerId);
+    return el('li', { className: 'today-item', style: { '--owner-color': o.color } }, [
+      el('button', { type: 'button', className: 'today-link', onClick: () => openTaskDetail(t.id) }, [el('strong', {}, t.id), ` ${t.title}`]),
+      note ? el('span', { className: 'muted-text today-note' }, note) : null,
+      t.status === 'yapiliyor' ? el('button', { type: 'button', className: 'btn btn-ok btn-xs', onClick: () => moveTaskStatus(t.id, 'tamamlandi') }, 'Bitti') : null,
+      t.status === 'yapilacak' ? el('button', { type: 'button', className: 'btn btn-secondary btn-xs', onClick: () => moveTaskStatus(t.id, 'yapiliyor') }, 'Başla') : null,
+    ]);
+  }
+  function todaySection(title, items, empty) {
+    return el('div', { className: 'today-sec' }, [el('h3', {}, `${title} (${items.length})`), el('ul', {}, items.length ? items : [el('li', { className: 'muted-text' }, empty)])]);
+  }
+  function renderToday(state) {
+    const me = state.activeMemberId;
+    const cur = currentSprint(state);
+    const sp = els.scopeBar && els.scopeBar.querySelector('[data-scope="sprint"]');
+    if (sp) sp.textContent = `Bu sprint (Sprint ${cur})`;
+    if (me === 'all') {
+      els.todayPanel.replaceChildren(el('p', { className: 'muted-text' }, 'Sağ üstten “Aktif Kullanıcı” seçersen sprintteki görevlerin, hemen başlayabileceklerin ve gelen taleplerin burada görünür.'));
+      return;
+    }
+    const taskMap = getTaskMap(state.tasks);
+    const mine = state.tasks.filter((t) => t.ownerId === me && t.status !== 'tamamlandi');
+    const sprintMine = mine.filter((t) => inSprintScope(t, cur));
+    const ready = mine.filter((t) => t.status === 'yapilacak' && getBlockingDeps(t, taskMap).length === 0 && !sprintMine.includes(t)).slice(0, 5);
+    const reqs = state.requests.filter((r) => r.status === 'pending').filter((r) => (r.type === 'reassign' ? r.toMemberId === me : (taskMap.get ? taskMap.get(r.taskId) : taskMap[r.taskId])?.ownerId === me));
+    const waiting = state.tasks.filter((t) => t.status !== 'tamamlandi' && t.ownerId !== me && (t.dependsOn || []).some((d) => mine.some((m) => m.id === d)));
+    const reqItems = reqs.map((r) => el('li', { className: 'today-item' }, [el('button', { type: 'button', className: 'today-link', onClick: () => { const rt = document.getElementById('tab-requests'); if (rt) selectTab(rt, true); } }, `${r.taskId}: ${r.type === 'reassign' ? getMember(r.fromMemberId).shortName + ' bu görevi sana devretmek istiyor' : getMember(r.requestedBy).shortName + ' görevini istiyor'}`)]));
+    els.todayPanel.replaceChildren(
+      el('h2', {}, `Merhaba ${getMember(me).shortName} — Sprint ${cur}, bugün`),
+      el('div', { className: 'today-grid' }, [
+        todaySection('Bu sprintteki görevlerim', sprintMine.map((t) => todayItem(t, getBlockingDeps(t, taskMap).length ? `⏳ ${getBlockingDeps(t, taskMap).join(', ')} bekleniyor` : '')), 'Bu sprintte açık görevin yok.'),
+        todaySection('Hemen başlayabileceklerim', ready.map((t) => todayItem(t)), 'Önkoşulu bitmiş başka görev yok.'),
+        todaySection('Yanıtımı bekleyen talepler', reqItems, 'Bekleyen talep yok.'),
+        todaySection('Beni bekleyenler', waiting.slice(0, 6).map((t) => todayItem(t, getMember(t.ownerId).shortName)), 'Seni bekleyen kimse yok.'),
+      ]),
+    );
+  }
+
   function renderAll() {
     const state = store.state;
     els.activeMemberSelect.value = state.activeMemberId || 'all';
@@ -194,6 +235,7 @@
     updatePersistenceBadge();
     renderOverview(state);
     renderTeamCards(state);
+    renderToday(state);
     renderKanban(state);
     renderDependencies(state);
     renderTimeline(state);
@@ -365,13 +407,26 @@
     els.teamCardsGrid.replaceChildren(...cards);
   }
 
+  let boardScope = 'sprint';
+  function currentSprint(state) {
+    const d = Math.floor((Date.now() - Date.parse(`${state.projectStartDate || '2026-11-24'}T00:00:00`)) / 864e5);
+    return Math.max(1, Math.min(14, Math.floor(d / 14) + 1));
+  }
+  function inSprintScope(t, cur) {
+    if (!t.sprintStart) return true;
+    return (t.sprintStart <= cur && cur <= t.sprintEnd) || (t.sprintEnd < cur && t.status !== 'tamamlandi');
+  }
+
   function getFilteredTasks(state) {
+    const cur = currentSprint(state);
     const q = els.filterSearch.value.trim().toLocaleLowerCase('tr-TR');
     const memberFilter = els.filterMember.value;
     const ipFilter = els.filterIp.value;
     const execFilter = els.filterExec.value;
 
     return state.tasks.filter((t) => {
+      if (boardScope === 'sprint' && !inSprintScope(t, cur)) return false;
+      if (boardScope === 'mine' && state.activeMemberId !== 'all' && t.ownerId !== state.activeMemberId) return false;
       if (memberFilter !== 'all' && t.ownerId !== memberFilter) return false;
       if (ipFilter !== 'all' && String(t.ipNo) !== ipFilter) return false;
       if (execFilter !== 'all' && t.executionType !== execFilter) return false;
@@ -1347,6 +1402,14 @@
       els.filterMember.value = 'all';
       els.filterIp.value = 'all';
       els.filterExec.value = 'all';
+      renderKanban(store.state);
+    });
+
+    els.scopeBar.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-scope]');
+      if (!b) return;
+      boardScope = b.dataset.scope;
+      els.scopeBar.querySelectorAll('[data-scope]').forEach((x) => x.classList.toggle('is-on', x === b));
       renderKanban(store.state);
     });
 
