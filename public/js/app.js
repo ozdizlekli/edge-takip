@@ -1243,12 +1243,15 @@
 
     const logItems = state.activityLog.map((entry) => {
       const actor = entry.actorId ? getMember(entry.actorId).shortName : 'Sistem';
+      const msg = String(entry.message || '')
+        .replace(/dürttü/gi, 'bekliyor')
+        .replace(/dürtmesini/gi, 'bekleme bildirimini');
       return el('li', { className: 'activity-item' }, [
         el('div', { className: 'task-card-top' }, [
           el('strong', {}, actor),
           el('span', { className: 'activity-time' }, formatTimestampTurkish(entry.timestamp)),
         ]),
-        el('span', {}, entry.message),
+        el('span', {}, msg),
       ]);
     });
     els.activityLogList.replaceChildren(...logItems);
@@ -1770,10 +1773,19 @@
               'button',
               {
                 type: 'button',
-                className: 'btn btn-primary btn-sm',
-                disabled: cd.inCooldown,
-                'aria-label': `${task.id} sahibine seni bekliyorum bildirimi gönder`,
-                onClick: () => triggerNudge(task.id, myBlockedIds),
+                className: cd.inCooldown ? 'btn btn-secondary btn-sm' : 'btn btn-primary btn-sm',
+                'aria-label': cd.inCooldown
+                  ? `${task.id} için Talepler ve Hareket Kaydı sekmesine git`
+                  : `${task.id} sahibine seni bekliyorum bildirimi gönder`,
+                onClick: () => {
+                  if (cd.inCooldown) {
+                    if (els.detailDialog.open) els.detailDialog.close();
+                    const rt = document.getElementById('tab-requests');
+                    if (rt) rt.click();
+                  } else {
+                    triggerNudge(task.id, myBlockedIds);
+                  }
+                },
               },
               cd.inCooldown ? `Bekleniyor · ${cd.agoText}` : '🔔 Seni bekliyorum',
             ),
