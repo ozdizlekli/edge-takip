@@ -1728,39 +1728,31 @@
               if (w.nudge) {
                 parts.push(`(Son bildirim: ${formatNudgeAgo(w.nudge.lastNudgedAt)} · ${w.nudge.nudgeCount || 1}×)`);
                 if (w.nudge.status === 'seen') {
-                  parts.push(`— ${owner.shortName} gördü${w.nudge.etaDate ? ` · tahmini ${formatShortTurkishDate(w.nudge.etaDate)}` : ''}`);
+                  parts.push(`— ${owner.shortName} gördü${w.nudge.seenAt ? ` (${formatTimestampTurkish(w.nudge.seenAt)})` : ''}`);
                 }
               }
               return el('li', { style: { fontSize: '0.84rem' } }, [
                 el('span', {}, parts.join(' ')),
                 activeUser === task.ownerId && w.nudge
-                  ? (() => {
-                      const etaInput = el('input', {
-                        type: 'date',
-                        value: w.nudge.etaDate || '',
-                        'aria-label': 'Tahmini bitiş tarihi',
-                        style: { marginInlineStart: '0.4rem', fontSize: '0.78rem' },
-                      });
-                      const seenBtn = el(
-                        'button',
-                        {
-                          type: 'button',
-                          className: 'btn btn-secondary btn-xs',
-                          style: { marginInlineStart: '0.35rem' },
-                          onClick: () => {
-                            store.acknowledgeNudge(
-                              w.nudge.id,
-                              etaInput.value,
-                              activeUser,
-                              `${owner.shortName}, ${w.member.shortName}’ın ${task.id} bekleme bildirimini gördü${etaInput.value ? ` (tahmini: ${formatShortTurkishDate(etaInput.value)})` : ''}.`,
-                            );
-                            announce(`${task.id} bekleme bildirimi görüldü olarak işaretlendi.`);
-                          },
+                  ? el(
+                      'button',
+                      {
+                        type: 'button',
+                        className: 'btn btn-secondary btn-xs',
+                        style: { marginInlineStart: '0.4rem' },
+                        disabled: w.nudge.status === 'seen',
+                        onClick: () => {
+                          store.acknowledgeNudge(
+                            w.nudge.id,
+                            '',
+                            activeUser,
+                            `${owner.shortName}, ${w.member.shortName}’ın ${task.id} bekleme bildirimini gördü.`,
+                          );
+                          announce(`${task.id} bekleme bildirimi görüldü olarak işaretlendi.`);
                         },
-                        w.nudge.status === 'seen' ? 'Güncelle (Gördüm)' : 'Gördüm',
-                      );
-                      return el('span', { style: { display: 'inline-flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.25rem' } }, [etaInput, seenBtn]);
-                    })()
+                      },
+                      w.nudge.status === 'seen' ? 'Görüldü ✓' : 'Gördüm',
+                    )
                   : null,
               ]);
             })
