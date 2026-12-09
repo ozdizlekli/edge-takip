@@ -285,7 +285,13 @@
         });
         base.activityLog = [{ id: `LOG-${Date.now()}-mig`, timestamp: new Date().toISOString(), actorId: 'sila', type: 'system', message: 'Sprint planı v2 yüklendi: 62 görev, 14 sprint, dengeli görev dağılımı ve Secure Update görevleri. Mevcut durumlar korundu.' }, ...(raw.activityLog || [])];
         this.migrated = true;
-        return { ...base, projectStartDate: raw.projectStartDate || base.projectStartDate, requests: Array.isArray(raw.requests) ? cloneValue(raw.requests) : [], activeMemberId: this.getLocalActiveMember() };
+        return {
+          ...base,
+          projectStartDate: raw.projectStartDate || base.projectStartDate,
+          requests: Array.isArray(raw.requests) ? cloneValue(raw.requests) : [],
+          nudges: Array.isArray(raw.nudges) ? cloneValue(raw.nudges) : [],
+          activeMemberId: this.getLocalActiveMember(),
+        };
       }
       return {
         ...base,
@@ -293,6 +299,7 @@
         activeMemberId: this.getLocalActiveMember(),
         tasks: Array.isArray(raw.tasks) ? cloneValue(raw.tasks) : base.tasks,
         requests: Array.isArray(raw.requests) ? cloneValue(raw.requests) : [],
+        nudges: Array.isArray(raw.nudges) ? cloneValue(raw.nudges) : [],
         activityLog: Array.isArray(raw.activityLog) ? cloneValue(raw.activityLog) : [],
       };
     }
@@ -368,6 +375,82 @@
       this.state = next;
       this.notify({ type: 'update' });
       this.persist().then(() => this.notify({ type: 'saved' }));
+    }
+
+    createNudge(fromMemberId, taskId, blockedTaskIds = [], logMessage = null) {
+      const NUDGE_COOLDOWN_MS = 12 * 3600 * 1000;
+      const task = this.state.tasks.find((t) => t.id === taskId);
+      if (!task || !fromMemberId || fromMemberId === 'all' || task.ownerId === fromMemberId || task.status === 'tamamlandi') {
+        return { ok: false, reason: 'invalid' };
+      }
+      const nowIso = new Date().toISOString();
+      const nowMs = Date.now();
+      const existing = (this.state.nudges || []).find(
+        (n) => n.taskId === taskId && n.fromMemberId === fromMemberId,
+      );
+      if (existing) {
+        const lastMs = Date.parse(existing.lastNudgedAt || existing.createdAt || 0) || 0;
+        if (nowMs - lastMs < NUDGE_COOLDOWN_MS) {
+          return { ok: false, reason: 'cooldown', nudge: existing };
+        }
+      }
+
+      let savedNudge = null;
+      this.update(
+        (draft) => {
+          if (!Array.isArray(draft.nudges)) draft.nudges = [];
+          const target = draft.nudges.find((n) => n.taskId === taskId && n.fromMemberId === fromMemberId);
+          if (target) {
+            target.toMemberId = task.ownerId;
+            target.blockedTaskIds = Array.isArray(blockedTaskIds) ? blockedTaskIds.slice() : [];
+            target.lastNudgedAt = nowIso;
+            target.nudgeCount = Number(target.nudgeCount || 1) + 1;
+            target.status = 'open';
+            target.seenAt = null;
+            savedNudge = target;
+          } else {
+            savedNudge = {
+              id: `NDG-${nowMs}-${Math.random().toString(36).slice(2, 6)}`,
+              taskId,
+              fromMemberId,
+              toMemberId: task.ownerId,
+              blockedTaskIds: Array.isArray(blockedTaskIds) ? blockedTaskIds.slice() : [],
+              createdAt: nowIso,
+              lastNudgedAt: nowIso,
+              nudgeCount: 1,
+              status: 'open',
+              seenAt: null,
+              etaDate: '',
+            };
+            draft.nudges.unshift(savedNudge);
+          }
+        },
+        logMessage
+          ? { actorId: fromMemberId, type: 'nudge', message: logMessage }
+          : null,
+      );
+      return { ok: true, nudge: savedNudge };
+    }
+
+    acknowledgeNudge(nudgeId, etaDate = '', actorId = null, logMessage = null) {
+      const existing = (this.state.nudges || []).find((n) => n.id === nudgeId);
+      if (!existing) return false;
+      const nowIso = new Date().toISOString();
+      this.update(
+        (draft) => {
+          const target = (draft.nudges || []).find((n) => n.id === nudgeId);
+          if (!target) return;
+          target.status = 'seen';
+          target.seenAt = nowIso;
+          if (etaDate !== undefined && etaDate !== null) {
+            target.etaDate = String(etaDate).trim();
+          }
+        },
+        logMessage
+          ? { actorId: actorId || existing.toMemberId, type: 'nudge_seen', message: logMessage }
+          : null,
+      );
+      return true;
     }
 
     resetToDefault() {
