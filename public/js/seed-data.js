@@ -1602,6 +1602,7 @@
       activeMemberId: 'all',
       tasks,
       requests,
+      nudges: [],
       activityLog,
     };
   }
