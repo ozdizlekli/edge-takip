@@ -251,11 +251,11 @@
     if (!task || !fromId || fromId === 'all' || task.ownerId === fromId) return { ok: false };
     const fromName = getMember(fromId).shortName;
     const toName = getMember(task.ownerId).shortName;
-    const res = store.createNudge(fromId, taskId, blockedIds, `${fromName}, ${toName}'ı ${taskId} için dürttü.`);
+    const res = store.createNudge(fromId, taskId, blockedIds, `${fromName}, ${toName}’ı ${taskId} için bekliyor.`);
     if (res.ok) {
-      announce(`${taskId} sahibi ${toName} dürtüldü.`);
+      announce(`${taskId} sahibine bekleniyor bildirimi gönderildi.`);
     } else if (res.reason === 'cooldown') {
-      announce(`${taskId} için 12 saatlik dürtme sınırı aktif.`);
+      announce(`${taskId} için 12 saatlik bekleme bildirimi sınırı aktif.`);
     }
     return res;
   }
@@ -296,13 +296,13 @@
     };
   }
 
-  function todayItem(t, noteNode) {
+  function todayItem(t, noteNode, hideStart = false) {
     const o = getMember(t.ownerId);
     return el('li', { className: 'today-item', style: { '--owner-color': o.color } }, [
       el('button', { type: 'button', className: 'today-link', onClick: () => openTaskDetail(t.id) }, [el('strong', {}, t.id), ` ${t.title}`]),
       noteNode ? (typeof noteNode === 'string' ? el('span', { className: 'muted-text today-note' }, noteNode) : noteNode) : null,
       t.status === 'yapiliyor' ? el('button', { type: 'button', className: 'btn btn-ok btn-xs', onClick: () => moveTaskStatus(t.id, 'tamamlandi') }, 'Bitti') : null,
-      t.status === 'yapilacak' ? el('button', { type: 'button', className: 'btn btn-secondary btn-xs', onClick: () => moveTaskStatus(t.id, 'yapiliyor') }, 'Başla') : null,
+      t.status === 'yapilacak' && !hideStart ? el('button', { type: 'button', className: 'btn btn-secondary btn-xs', onClick: () => moveTaskStatus(t.id, 'yapiliyor') }, 'Başla') : null,
     ]);
   }
   function todaySection(title, items, empty) {
@@ -328,7 +328,7 @@
     }
     els.nudgeAlertBanner.hidden = false;
     els.nudgeAlertBanner.replaceChildren(
-      el('span', {}, `🔔 ${unseen.length} görev için görülmemiş dürtme var: ${unseen.map((n) => `${n.taskId} (${getMember(n.fromMemberId).shortName})`).join(', ')}`),
+      el('span', {}, `🔔 ${unseen.length} görev için görülmemiş bekleme bildirimi var: ${unseen.map((n) => `${n.taskId} (${getMember(n.fromMemberId).shortName})`).join(', ')}`),
       el('div', { className: 'nudge-banner-actions' }, unseen.slice(0, 3).map((n) =>
         el('button', {
           type: 'button',
@@ -362,16 +362,17 @@
     const sprintMineItems = sprintMine.map((t) => {
       const blockers = getBlockingDeps(t, taskMap);
       const blockerWrap = blockers.length
-        ? el('span', { className: 'today-note', style: { display: 'inline-flex', flexWrap: 'wrap', gap: '4px' } }, blockers.map((depId) =>
-            el('button', {
+        ? el('span', { className: 'today-note', style: { display: 'inline-flex', flexWrap: 'wrap', gap: '4px' } }, blockers.map((depId) => {
+            const cd = getNudgeCooldownInfo(state, me, depId);
+            return el('button', {
               type: 'button',
-              className: 'today-wait-btn',
+              className: `today-wait-btn${cd.inCooldown ? ' is-nudged' : ''}`,
               'aria-label': `${depId} görev detayını ve bekleyenler bölümünü aç`,
               onClick: () => openTaskDetail(depId, { scrollToNudge: true }),
-            }, `⏳ ${depId} bekleniyor 🔔`),
-          ))
+            }, `⏳ ${depId} bekleniyor 🔔`);
+          }))
         : null;
-      return todayItem(t, blockerWrap);
+      return todayItem(t, blockerWrap, blockers.length > 0);
     });
 
     const awaitedItems = awaitedList.map((entry) => {
@@ -382,7 +383,7 @@
       if (cd.nudge && cd.nudge.status === 'seen') {
         seenNote = `${owner.shortName} gördü${cd.nudge.etaDate ? ` · tahmini ${formatShortTurkishDate(cd.nudge.etaDate)}` : ''}`;
       }
-      const btnLabel = cd.inCooldown ? `Dürtüldü · ${cd.agoText}` : '🔔 Dürt';
+      const btnLabel = cd.inCooldown ? `Bekleniyor · ${cd.agoText}` : '🔔 Seni bekliyorum';
       return el('li', { className: 'today-item', style: { '--owner-color': owner.color } }, [
         el('button', { type: 'button', className: 'today-link', onClick: () => openTaskDetail(t.id, { scrollToNudge: true }) }, [el('strong', {}, t.id), ` ${t.title}`]),
         el('span', { className: 'pill pill-muted' }, `${owner.shortName} · ${statusLabelMap[t.status] || t.status}`),
@@ -392,7 +393,7 @@
           className: 'nudge-card-btn',
           disabled: cd.inCooldown,
           title: `Senin ${entry.blockedMine.join(' ve ')} görevlerin bunu bekliyor`,
-          'aria-label': `${t.id} sahibini dürt`,
+          'aria-label': `${t.id} sahibine seni bekliyorum bildirimi gönder`,
           onClick: () => triggerNudge(t.id, entry.blockedMine),
         }, btnLabel),
       ]);
@@ -401,7 +402,7 @@
     const waitingItems = waiting.slice(0, 6).map((t) => {
       const activeNudges = getActiveNudgesForTask(state, t);
       const noteText = activeNudges.length
-        ? `${getMember(t.ownerId).shortName} · 🔔 ${activeNudges.length} dürtme`
+        ? `${getMember(t.ownerId).shortName} · 🔔 ${activeNudges.length} kişi bekliyor`
         : getMember(t.ownerId).shortName;
       return todayItem(t, noteText);
     });
@@ -731,10 +732,10 @@
                             className: 'nudge-card-btn',
                             disabled: cd.inCooldown,
                             title: `Senin ${awaitedEntry.blockedMine.join(' ve ')} görevlerin bunu bekliyor`,
-                            'aria-label': `${task.id} sahibini dürt`,
+                            'aria-label': `${task.id} sahibine seni bekliyorum bildirimi gönder`,
                             onClick: () => triggerNudge(task.id, awaitedEntry.blockedMine),
                           },
-                          cd.inCooldown ? `Dürtüldü · ${cd.agoText}` : '🔔',
+                          cd.inCooldown ? `Bekleniyor · ${cd.agoText}` : '🔔 Seni bekliyorum',
                         );
                       })()
                     : null,
@@ -1722,7 +1723,7 @@
           ? waitersByMember.map((w) => {
               const parts = [`${w.member.shortName}: ${w.blockedIds.length ? w.blockedIds.join(', ') : 'bağlı görev'} bekliyor`];
               if (w.nudge) {
-                parts.push(`(Son dürtme: ${formatNudgeAgo(w.nudge.lastNudgedAt)} · ${w.nudge.nudgeCount || 1}×)`);
+                parts.push(`(Son bildirim: ${formatNudgeAgo(w.nudge.lastNudgedAt)} · ${w.nudge.nudgeCount || 1}×)`);
                 if (w.nudge.status === 'seen') {
                   parts.push(`— ${owner.shortName} gördü${w.nudge.etaDate ? ` · tahmini ${formatShortTurkishDate(w.nudge.etaDate)}` : ''}`);
                 }
@@ -1748,9 +1749,9 @@
                               w.nudge.id,
                               etaInput.value,
                               activeUser,
-                              `${owner.shortName}, ${w.member.shortName}'ın ${task.id} dürtmesini gördü${etaInput.value ? ` (tahmini: ${formatShortTurkishDate(etaInput.value)})` : ''}.`,
+                              `${owner.shortName}, ${w.member.shortName}’ın ${task.id} bekleme bildirimini gördü${etaInput.value ? ` (tahmini: ${formatShortTurkishDate(etaInput.value)})` : ''}.`,
                             );
-                            announce(`${task.id} dürtmesi görüldü olarak işaretlendi.`);
+                            announce(`${task.id} bekleme bildirimi görüldü olarak işaretlendi.`);
                           },
                         },
                         w.nudge.status === 'seen' ? 'Güncelle (Gördüm)' : 'Gördüm',
@@ -1771,10 +1772,10 @@
                 type: 'button',
                 className: 'btn btn-primary btn-sm',
                 disabled: cd.inCooldown,
-                'aria-label': `${task.id} sahibini dürt`,
+                'aria-label': `${task.id} sahibine seni bekliyorum bildirimi gönder`,
                 onClick: () => triggerNudge(task.id, myBlockedIds),
               },
-              cd.inCooldown ? `Dürtüldü · ${cd.agoText}` : '🔔 Dürt',
+              cd.inCooldown ? `Bekleniyor · ${cd.agoText}` : '🔔 Seni bekliyorum',
             ),
           );
           if (cd.nudge) {
