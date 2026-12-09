@@ -7,5 +7,6 @@
   global.EDGE_SYNC_CONFIG = {
     cloudSyncUrl: '',
     pollIntervalMs: 4000,
+    notifyWebhookUrl: 'https://script.google.com/macros/s/AKfycbwAJ9_8c8SV_IhJxoTvOiZ2N-8z0HV715oyjf_p8YrX3XAyE_MpNA47fGQ0keuiHeI9EA/exec',
   };
 })(window);

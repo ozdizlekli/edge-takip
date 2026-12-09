@@ -371,6 +371,7 @@
         if (next.activityLog.length > 250) {
           next.activityLog.length = 250;
         }
+        this.sendEmailNotification(logEntry);
       }
       this.state = next;
       this.notify({ type: 'update' });
@@ -451,6 +452,24 @@
           : null,
       );
       return true;
+    }
+
+    sendEmailNotification(logEntry) {
+      const url = String(global.EDGE_SYNC_CONFIG?.notifyWebhookUrl || '').trim();
+      if (!url || !logEntry || !logEntry.message) return;
+      try {
+        fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            subject: logEntry.type === 'nudge' || logEntry.type === 'nudge_seen' ? 'Bekleme Bildirimi' : 'Yeni Hareket / Talep',
+            message: `${logEntry.message}\n\nPanel: ${window.location.href}`,
+          }),
+        }).catch(() => {});
+      } catch {
+        // Ignore
+      }
     }
 
     resetToDefault() {
