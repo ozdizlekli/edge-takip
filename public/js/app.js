@@ -383,19 +383,10 @@
       if (cd.nudge && cd.nudge.status === 'seen') {
         seenNote = `${owner.shortName} gördü${cd.nudge.etaDate ? ` · tahmini ${formatShortTurkishDate(cd.nudge.etaDate)}` : ''}`;
       }
-      const btnLabel = cd.inCooldown ? `Bekleniyor · ${cd.agoText}` : '🔔 Seni bekliyorum';
       return el('li', { className: 'today-item', style: { '--owner-color': owner.color } }, [
         el('button', { type: 'button', className: 'today-link', onClick: () => openTaskDetail(t.id, { scrollToNudge: true }) }, [el('strong', {}, t.id), ` ${t.title}`]),
         el('span', { className: 'pill pill-muted' }, `${owner.shortName} · ${statusLabelMap[t.status] || t.status}`),
         seenNote ? el('span', { className: 'muted-text today-note' }, seenNote) : null,
-        el('button', {
-          type: 'button',
-          className: 'nudge-card-btn',
-          disabled: cd.inCooldown,
-          title: `Senin ${entry.blockedMine.join(' ve ')} görevlerin bunu bekliyor`,
-          'aria-label': `${t.id} sahibine seni bekliyorum bildirimi gönder`,
-          onClick: () => triggerNudge(t.id, entry.blockedMine),
-        }, btnLabel),
       ]);
     });
 
