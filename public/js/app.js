@@ -972,69 +972,24 @@
     els.depsGraphContainer.replaceChildren(svg);
 
     if (selectedTask) {
-      const owner = getMember(selectedTask.ownerId);
-      const upstreamTasks = (selectedTask.dependsOn || []).map((id) => taskMap.get(id)).filter(Boolean);
-      const downstreamTasks = tasks.filter((t) => (t.dependsOn || []).includes(selectedTask.id));
-      const parallelPeers = tasks.filter(
-        (t) =>
-          t.id !== selectedTask.id &&
-          t.startDay < selectedTask.startDay + selectedTask.durationDays &&
-          t.startDay + t.durationDays > selectedTask.startDay,
-      );
-
-      const makeChipList = (list, emptyText) => {
-        if (!list.length) return el('p', { className: 'muted-text' }, emptyText);
-        return el(
-          'ul',
-          { className: 'dep-chip-list' },
-          list.map((t) =>
-            el('li', {}, [
-              el(
-                'button',
-                {
-                  type: 'button',
-                  className: 'dep-chip-btn',
-                  onClick: () => {
-                    selectedDepTaskId = t.id;
-                    renderDependencies(store.state);
-                  },
-                },
-                `${t.id} (${getMember(t.ownerId).shortName})`,
-              ),
-            ]),
-          ),
+      const built = buildTaskDetailNodes(selectedTask.id, {
+        idPrefix: 'inspector',
+        showCalibration: false,
+        onSelectDepTask: (id) => {
+          selectedDepTaskId = id;
+          renderDependencies(store.state);
+          if (els.depsInspector) els.depsInspector.scrollTop = 0;
+        },
+      });
+      if (built) {
+        els.depsInspector.replaceChildren(
+          el('div', {}, [
+            el('span', { className: 'pill pill-muted' }, built.codeLabel),
+            el('h3', { style: { margin: '0.35rem 0 0', fontSize: '1.05rem', lineHeight: '1.3' } }, built.task.title),
+          ]),
+          ...built.bodyNodes,
         );
-      };
-
-      els.depsInspector.replaceChildren(
-        el('div', { className: 'task-card-top' }, [
-          el('span', { className: 'pill pill-accent' }, `${selectedTask.id} · İP ${selectedTask.ipNo}`),
-          el('span', { className: 'pill', style: { background: owner.bgSoft, color: owner.color } }, owner.name),
-        ]),
-        el('h3', {}, selectedTask.title),
-        el('p', { className: 'muted-text' }, selectedTask.parallelNote || selectedTask.description),
-        el('div', {}, [
-          el('strong', { style: { fontSize: '0.8rem' } }, 'Önkoşulları (Bu bitmeden başlayamaz):'),
-          makeChipList(upstreamTasks, 'Önkoşulu yok — doğrudan başlayabilir.'),
-        ]),
-        el('div', {}, [
-          el('strong', { style: { fontSize: '0.8rem' } }, 'Açtığı Görevler (Buna bağlı sonraki adımlar):'),
-          makeChipList(downstreamTasks, 'Son aşama — başka bir görevi kilitlemiyor.'),
-        ]),
-        el('div', {}, [
-          el('strong', { style: { fontSize: '0.8rem' } }, 'Aynı Dönemde Paralel Yürüyenler:'),
-          makeChipList(parallelPeers.slice(0, 6), 'Çakışan paralel görev yok.'),
-        ]),
-        el(
-          'button',
-          {
-            type: 'button',
-            className: 'btn btn-primary btn-sm',
-            onClick: () => openTaskDetail(selectedTask.id),
-          },
-          'Görevi Yönet / Devir Talebi Aç',
-        ),
-      );
+      }
     }
   }
 
@@ -1456,6 +1411,7 @@
   function openTaskDetail(taskId, opts = {}) {
     activeDetailTaskId = taskId;
     renderDetailDialogContent(taskId);
+    if (els.detailDialogBody && !(opts && opts.scrollToNudge)) els.detailDialogBody.scrollTop = 0;
     if (!els.detailDialog.open) {
       els.detailDialog.showModal();
     }
@@ -1467,19 +1423,51 @@
     }
   }
 
-  function renderDetailDialogContent(taskId) {
+  function buildTaskDetailNodes(taskId, options = {}) {
+    const {
+      idPrefix = 'modal',
+      onSelectDepTask = (id) => openTaskDetail(id),
+      showCalibration = true,
+    } = options;
     const state = store.state;
     const taskMap = getTaskMap(state.tasks);
     const task = taskMap.get(taskId);
-    if (!task) return;
+    if (!task) return null;
 
     const owner = getMember(task.ownerId);
     const sched = getTaskScheduleInfo(task, state);
-    const blockers = getBlockingDeps(task, taskMap);
-    const dependents = state.tasks.filter((t) => (t.dependsOn || []).includes(task.id));
+    const sortedAllTasks = safeToSorted(state.tasks, (a, b) => a.ipNo - b.ipNo || a.startDay - b.startDay);
+    const upstreamTasks = (task.dependsOn || []).map((id) => taskMap.get(id)).filter(Boolean);
+    const downstreamTasks = sortedAllTasks.filter((t) => (t.dependsOn || []).includes(task.id));
+    const parallelPeers = sortedAllTasks.filter(
+      (t) =>
+        t.id !== task.id &&
+        t.startDay < task.startDay + task.durationDays &&
+        t.startDay + t.durationDays > task.startDay,
+    );
 
-    els.detailTaskCode.textContent = `${task.id} · İP ${task.ipNo}${task.sprintStart ? ` · Sprint ${task.sprintStart}${task.sprintEnd !== task.sprintStart ? '–' + task.sprintEnd : ''}` : ''} · ${task.hypothesis || 'Genel'}`;
-    els.detailDialogTitle.textContent = task.title;
+    const makeDepChipList = (list, emptyText) => {
+      if (!list.length) return el('p', { className: 'muted-text' }, emptyText);
+      return el(
+        'ul',
+        { className: 'dep-chip-list' },
+        list.map((t) =>
+          el('li', {}, [
+            el(
+              'button',
+              {
+                type: 'button',
+                className: 'dep-chip-btn',
+                onClick: () => onSelectDepTask(t.id),
+              },
+              `${t.id} (${getMember(t.ownerId).shortName})`,
+            ),
+          ]),
+        ),
+      );
+    };
+
+    const codeLabel = `${task.id} · İP ${task.ipNo}${task.sprintStart ? ` · Sprint ${task.sprintStart}${task.sprintEnd !== task.sprintStart ? '–' + task.sprintEnd : ''}` : ''} · ${task.hypothesis || 'Genel'}`;
 
     const statusBtns = STATUS_COLUMNS.map((col) =>
       el(
@@ -1493,14 +1481,25 @@
       ),
     );
 
+    const reassignSelectId = `${idPrefix}-reassign-to-select`;
+    const reassignNoteId = `${idPrefix}-reassign-note-input`;
+    const directOwnerId = `${idPrefix}-direct-owner-select`;
+    const actualHoursId = `${idPrefix}-detail-actual-hours`;
+    const pointsInputId = `${idPrefix}-detail-points-input`;
+    const acceptanceCheckId = `${idPrefix}-detail-acceptance-check`;
+    const reviewCheckId = `${idPrefix}-detail-review-check`;
+    const reviewerSelectId = `${idPrefix}-detail-reviewer-select`;
+    const evidenceInputId = `${idPrefix}-detail-evidence-input`;
+    const nudgeSectionId = `${idPrefix}-detail-nudge-section`;
+
     const reassignSelect = el(
       'select',
-      { id: 'reassign-to-select', name: 'toMemberId' },
+      { id: reassignSelectId, name: 'toMemberId' },
       MEMBERS.filter((m) => m.id !== task.ownerId).map((m) => el('option', { value: m.id }, m.name)),
     );
     const reassignNote = el('input', {
       type: 'text',
-      id: 'reassign-note-input',
+      id: reassignNoteId,
       placeholder: 'Kısa sebep / devir notu (isteğe bağlı)',
     });
     const reassignForm = el(
@@ -1516,11 +1515,11 @@
       [
         el('div', { className: 'form-row two-col' }, [
           el('div', { className: 'field' }, [
-            el('label', { for: 'reassign-to-select' }, 'Kime Atama Talebi Açılacak?'),
+            el('label', { for: reassignSelectId }, 'Kime Atama Talebi Açılacak?'),
             reassignSelect,
           ]),
           el('div', { className: 'field' }, [
-            el('label', { for: 'reassign-note-input' }, 'Not'),
+            el('label', { for: reassignNoteId }, 'Not'),
             reassignNote,
           ]),
         ]),
@@ -1551,7 +1550,7 @@
 
     const directOwnerSelect = el(
       'select',
-      { id: 'direct-owner-select' },
+      { id: directOwnerId },
       MEMBERS.map((m) => el('option', { value: m.id, selected: m.id === task.ownerId }, m.name)),
     );
     directOwnerSelect.addEventListener('change', () => {
@@ -1571,7 +1570,7 @@
 
     const actualHoursInput = el('input', {
       type: 'number',
-      id: 'detail-actual-hours',
+      id: actualHoursId,
       min: '0',
       max: '300',
       step: '0.5',
@@ -1580,7 +1579,7 @@
     });
     const pointsInput = el('input', {
       type: 'number',
-      id: 'detail-points-input',
+      id: pointsInputId,
       min: '1',
       max: '20',
       step: '1',
@@ -1588,17 +1587,17 @@
     });
     const acceptanceCheck = el('input', {
       type: 'checkbox',
-      id: 'detail-acceptance-check',
+      id: acceptanceCheckId,
       checked: Boolean(task.acceptanceDone),
     });
     const reviewCheck = el('input', {
       type: 'checkbox',
-      id: 'detail-review-check',
+      id: reviewCheckId,
       checked: Boolean(task.reviewDone),
     });
     const reviewerSelect = el(
       'select',
-      { id: 'detail-reviewer-select' },
+      { id: reviewerSelectId },
       [
         el('option', { value: '' }, 'İnceleyen seçilmedi'),
         ...MEMBERS.filter((m) => m.id !== task.ownerId).map((m) =>
@@ -1608,7 +1607,7 @@
     );
     const evidenceInput = el('input', {
       type: 'text',
-      id: 'detail-evidence-input',
+      id: evidenceInputId,
       value: task.evidenceNote || '',
       placeholder: 'Örn: pytest geçti / PR #4 / schema doğrulama çıktısı',
     });
@@ -1650,29 +1649,29 @@
       [
         el('div', { className: 'form-row two-col' }, [
           el('div', { className: 'field' }, [
-            el('label', { for: 'detail-actual-hours' }, `Gerçekleşen Süre (saat · plan ${task.effortHours || 0}s)`),
+            el('label', { for: actualHoursId }, `Gerçekleşen Süre (saat · plan ${task.effortHours || 0}s)`),
             actualHoursInput,
           ]),
           el('div', { className: 'field' }, [
-            el('label', { for: 'detail-points-input' }, 'Sprint Puanı (Hedef ~5p/kişi/sprint)'),
+            el('label', { for: pointsInputId }, 'Sprint Puanı (Hedef ~5p/kişi/sprint)'),
             pointsInput,
           ]),
         ]),
-        el('label', { className: 'dod-check', for: 'detail-acceptance-check' }, [
+        el('label', { className: 'dod-check', for: acceptanceCheckId }, [
           acceptanceCheck,
           el('span', {}, 'Kabul kriteri ve test kanıtı hazır'),
         ]),
-        el('label', { className: 'dod-check', for: 'detail-review-check' }, [
+        el('label', { className: 'dod-check', for: reviewCheckId }, [
           reviewCheck,
           el('span', {}, 'Çapraz inceleme (başka ekip üyesi review) tamamlandı'),
         ]),
         el('div', { className: 'form-row two-col' }, [
           el('div', { className: 'field' }, [
-            el('label', { for: 'detail-reviewer-select' }, 'İnceleyen Ekip Üyesi'),
+            el('label', { for: reviewerSelectId }, 'İnceleyen Ekip Üyesi'),
             reviewerSelect,
           ]),
           el('div', { className: 'field' }, [
-            el('label', { for: 'detail-evidence-input' }, 'Test / DoD Kanıt Notu'),
+            el('label', { for: evidenceInputId }, 'Test / DoD Kanıt Notu'),
             evidenceInput,
           ]),
         ]),
@@ -1682,7 +1681,108 @@
       ],
     );
 
-    els.detailDialogBody.replaceChildren(
+    const activeUser = state.activeMemberId;
+    const activeNudges = getActiveNudgesForTask(state, task);
+    const waitersByMember = MEMBERS.filter((m) => m.id !== task.ownerId)
+      .map((m) => {
+        const awaited = getAwaitedTasks(state, m.id).find((e) => e.task.id === task.id);
+        const nudge = activeNudges.find((n) => n.fromMemberId === m.id);
+        if (!awaited && !nudge) return null;
+        return {
+          member: m,
+          blockedIds: awaited ? awaited.blockedMine : (nudge?.blockedTaskIds || []),
+          nudge,
+        };
+      })
+      .filter(Boolean);
+
+    const cd = getNudgeCooldownInfo(state, activeUser, task.id);
+    const myAwaited = activeUser !== 'all' ? getAwaitedTasks(state, activeUser).find((e) => e.task.id === task.id) : null;
+    const myBlockedIds = myAwaited ? myAwaited.blockedMine : (cd.nudge?.blockedTaskIds || []);
+
+    const waiterNodes = waitersByMember.length
+      ? waitersByMember.map((w) => {
+          const parts = [`${w.member.shortName}: ${w.blockedIds.length ? w.blockedIds.join(', ') : 'bağlı görev'} bekliyor`];
+          if (w.nudge) {
+            parts.push(`(Son bildirim: ${formatNudgeAgo(w.nudge.lastNudgedAt)} · ${w.nudge.nudgeCount || 1}×)`);
+            if (w.nudge.status === 'seen') {
+              parts.push(`— ${owner.shortName} gördü${w.nudge.seenAt ? ` (${formatTimestampTurkish(w.nudge.seenAt)})` : ''}`);
+            }
+          }
+          return el('li', { style: { fontSize: '0.84rem' } }, [
+            el('span', {}, parts.join(' ')),
+            activeUser === task.ownerId && w.nudge
+              ? el(
+                  'button',
+                  {
+                    type: 'button',
+                    className: 'btn btn-secondary btn-xs',
+                    style: { marginInlineStart: '0.4rem' },
+                    disabled: w.nudge.status === 'seen',
+                    onClick: () => {
+                      store.acknowledgeNudge(
+                        w.nudge.id,
+                        '',
+                        activeUser,
+                        `${owner.shortName}, ${w.member.shortName}’ın ${task.id} bekleme bildirimini gördü.`,
+                      );
+                      announce(`${task.id} bekleme bildirimi görüldü olarak işaretlendi.`);
+                    },
+                  },
+                  w.nudge.status === 'seen' ? 'Görüldü ✓' : 'Gördüm',
+                )
+              : null,
+          ]);
+        })
+      : [el('li', { className: 'muted-text', style: { fontSize: '0.84rem' } }, 'Şu an bu görevi bekleyen başka üye görünmüyor.')];
+
+    const actionRow = [];
+    if (activeUser !== 'all' && activeUser !== task.ownerId && task.status !== 'tamamlandi') {
+      actionRow.push(
+        el(
+          'button',
+          {
+            type: 'button',
+            className: cd.inCooldown ? 'btn btn-secondary btn-sm' : 'btn btn-primary btn-sm',
+            'aria-label': cd.inCooldown
+              ? `${task.id} için Talepler ve Hareket Kaydı sekmesine git`
+              : `${task.id} sahibine seni bekliyorum bildirimi gönder`,
+            onClick: () => {
+              if (cd.inCooldown) {
+                if (els.detailDialog.open) els.detailDialog.close();
+                const rt = document.getElementById('tab-requests');
+                if (rt) rt.click();
+              } else {
+                triggerNudge(task.id, myBlockedIds);
+              }
+            },
+          },
+          cd.inCooldown ? `Bekleniyor · ${cd.agoText}` : '🔔 Seni bekliyorum',
+        ),
+      );
+      if (cd.nudge) {
+        const copyMsgBtn = el(
+          'button',
+          {
+            type: 'button',
+            className: 'btn btn-secondary btn-sm',
+            onClick: async () => {
+              const msg = buildNudgeCopyText(state, task, myBlockedIds);
+              try {
+                await navigator.clipboard.writeText(msg);
+                copyMsgBtn.textContent = 'Kopyalandı ✓';
+              } catch {
+                copyMsgBtn.textContent = msg;
+              }
+            },
+          },
+          'Mesajı kopyala',
+        );
+        actionRow.push(copyMsgBtn);
+      }
+    }
+
+    const bodyNodes = [
       el('div', { className: 'task-meta-row' }, [
         el('span', { className: 'pill', style: { background: owner.bgSoft, color: owner.color } }, `Sorumlu: ${owner.name}`),
         el('span', { className: 'pill pill-muted' }, `${formatShortTurkishDate(sched.startIso)} → ${formatShortTurkishDate(sched.endIso)}`),
@@ -1693,136 +1793,58 @@
       ]),
       el('p', { style: { margin: '0' } }, task.description),
       task.deliverable ? el('p', { className: 'muted-text' }, `Beklenen Çıktı: ${task.deliverable}`) : null,
-      (() => {
-        const activeUser = state.activeMemberId;
-        const activeNudges = getActiveNudgesForTask(state, task);
-        const waitersByMember = MEMBERS.filter((m) => m.id !== task.ownerId)
-          .map((m) => {
-            const awaited = getAwaitedTasks(state, m.id).find((e) => e.task.id === task.id);
-            const nudge = activeNudges.find((n) => n.fromMemberId === m.id);
-            if (!awaited && !nudge) return null;
-            return {
-              member: m,
-              blockedIds: awaited ? awaited.blockedMine : (nudge?.blockedTaskIds || []),
-              nudge,
-            };
-          })
-          .filter(Boolean);
-
-        const cd = getNudgeCooldownInfo(state, activeUser, task.id);
-        const myAwaited = activeUser !== 'all' ? getAwaitedTasks(state, activeUser).find((e) => e.task.id === task.id) : null;
-        const myBlockedIds = myAwaited ? myAwaited.blockedMine : (cd.nudge?.blockedTaskIds || []);
-
-        const waiterNodes = waitersByMember.length
-          ? waitersByMember.map((w) => {
-              const parts = [`${w.member.shortName}: ${w.blockedIds.length ? w.blockedIds.join(', ') : 'bağlı görev'} bekliyor`];
-              if (w.nudge) {
-                parts.push(`(Son bildirim: ${formatNudgeAgo(w.nudge.lastNudgedAt)} · ${w.nudge.nudgeCount || 1}×)`);
-                if (w.nudge.status === 'seen') {
-                  parts.push(`— ${owner.shortName} gördü${w.nudge.seenAt ? ` (${formatTimestampTurkish(w.nudge.seenAt)})` : ''}`);
-                }
-              }
-              return el('li', { style: { fontSize: '0.84rem' } }, [
-                el('span', {}, parts.join(' ')),
-                activeUser === task.ownerId && w.nudge
-                  ? el(
-                      'button',
-                      {
-                        type: 'button',
-                        className: 'btn btn-secondary btn-xs',
-                        style: { marginInlineStart: '0.4rem' },
-                        disabled: w.nudge.status === 'seen',
-                        onClick: () => {
-                          store.acknowledgeNudge(
-                            w.nudge.id,
-                            '',
-                            activeUser,
-                            `${owner.shortName}, ${w.member.shortName}’ın ${task.id} bekleme bildirimini gördü.`,
-                          );
-                          announce(`${task.id} bekleme bildirimi görüldü olarak işaretlendi.`);
-                        },
-                      },
-                      w.nudge.status === 'seen' ? 'Görüldü ✓' : 'Gördüm',
-                    )
-                  : null,
-              ]);
-            })
-          : [el('li', { className: 'muted-text', style: { fontSize: '0.84rem' } }, 'Şu an bu görevi bekleyen başka üye görünmüyor.')];
-
-        const actionRow = [];
-        if (activeUser !== 'all' && activeUser !== task.ownerId && task.status !== 'tamamlandi') {
-          actionRow.push(
-            el(
-              'button',
-              {
-                type: 'button',
-                className: cd.inCooldown ? 'btn btn-secondary btn-sm' : 'btn btn-primary btn-sm',
-                'aria-label': cd.inCooldown
-                  ? `${task.id} için Talepler ve Hareket Kaydı sekmesine git`
-                  : `${task.id} sahibine seni bekliyorum bildirimi gönder`,
-                onClick: () => {
-                  if (cd.inCooldown) {
-                    if (els.detailDialog.open) els.detailDialog.close();
-                    const rt = document.getElementById('tab-requests');
-                    if (rt) rt.click();
-                  } else {
-                    triggerNudge(task.id, myBlockedIds);
-                  }
-                },
-              },
-              cd.inCooldown ? `Bekleniyor · ${cd.agoText}` : '🔔 Seni bekliyorum',
-            ),
-          );
-          if (cd.nudge) {
-            const copyMsgBtn = el(
-              'button',
-              {
-                type: 'button',
-                className: 'btn btn-secondary btn-sm',
-                onClick: async () => {
-                  const msg = buildNudgeCopyText(state, task, myBlockedIds);
-                  try {
-                    await navigator.clipboard.writeText(msg);
-                    copyMsgBtn.textContent = 'Kopyalandı ✓';
-                  } catch {
-                    copyMsgBtn.textContent = msg;
-                  }
-                },
-              },
-              'Mesajı kopyala',
-            );
-            actionRow.push(copyMsgBtn);
-          }
-        }
-
-        return el('section', { id: 'detail-nudge-section', className: 'detail-section nudge-detail-box' }, [
-          el('h2', {}, '🔔 Bu görevi bekleyenler'),
-          el('ul', { style: { margin: '0', paddingInlineStart: '1.1rem', display: 'grid', gap: '0.35rem' } }, waiterNodes),
-          actionRow.length ? el('div', { className: 'status-btn-group' }, actionRow) : null,
-        ]);
-      })(),
+      el('section', { id: nudgeSectionId, className: 'detail-section nudge-detail-box' }, [
+        el('h2', {}, '🔔 Bu görevi bekleyenler'),
+        el('ul', { style: { margin: '0', paddingInlineStart: '1.1rem', display: 'grid', gap: '0.35rem' } }, waiterNodes),
+        actionRow.length ? el('div', { className: 'status-btn-group' }, actionRow) : null,
+      ]),
       el('section', { className: 'detail-section' }, [
         el('h2', {}, 'Durumu Taşı'),
         el('div', { className: 'status-btn-group' }, statusBtns),
       ]),
-      el('section', { className: 'detail-section' }, [
-        el('h2', {}, 'Gerçek Efor Kalibrasyonu & Definition of Done (DoD)'),
-        calibrationForm,
-      ]),
+      showCalibration
+        ? el('section', { className: 'detail-section' }, [
+            el('h2', {}, 'Gerçek Efor Kalibrasyonu & Definition of Done (DoD)'),
+            calibrationForm,
+          ])
+        : null,
       el('section', { className: 'detail-section' }, [
         el('h2', {}, 'Bağımlılıklar'),
-        el('p', { className: 'muted-text' }, `Önkoşullar: ${task.dependsOn?.length ? task.dependsOn.join(', ') : 'Yok'}${blockers.length ? ` (Beklenen: ${blockers.join(', ')})` : ''}`),
-        el('p', { className: 'muted-text' }, `Bu görevi bekleyenler: ${dependents.length ? dependents.map((d) => d.id).join(', ') : 'Yok'}`),
+        el('div', {}, [
+          el('strong', { style: { fontSize: '0.8rem', display: 'block', marginBlockEnd: '0.35rem' } }, 'Önkoşulları (Bu bitmeden başlayamaz):'),
+          makeDepChipList(upstreamTasks, 'Önkoşulu yok — doğrudan başlayabilir.'),
+        ]),
+        el('div', {}, [
+          el('strong', { style: { fontSize: '0.8rem', display: 'block', marginBlockEnd: '0.35rem' } }, 'Bu görevi bekleyenler (Buna bağlı sonraki adımlar):'),
+          makeDepChipList(downstreamTasks, 'Son aşama — başka bir görevi kilitlemiyor.'),
+        ]),
+        el('div', {}, [
+          el('strong', { style: { fontSize: '0.8rem', display: 'block', marginBlockEnd: '0.35rem' } }, 'Aynı Dönemde Paralel Yürüyenler:'),
+          makeDepChipList(parallelPeers.slice(0, 6), 'Çakışan paralel görev yok.'),
+        ]),
       ]),
       el('section', { className: 'detail-section' }, [
         el('h2', {}, 'Başkasına Atama Talebi / Görev İsteme'),
         reassignForm,
         el('div', { className: 'field', style: { marginBlockStart: '0.35rem' } }, [
-          el('label', { for: 'direct-owner-select' }, 'Veya Hızlı Sorumlu Değiştir (Ekip İçi Kararla)'),
+          el('label', { for: directOwnerId }, 'Veya Hızlı Sorumlu Değiştir (Ekip İçi Kararla)'),
           directOwnerSelect,
         ]),
       ]),
-    );
+    ];
+
+    return { task, codeLabel, bodyNodes: bodyNodes.filter(Boolean) };
+  }
+
+  function renderDetailDialogContent(taskId) {
+    const built = buildTaskDetailNodes(taskId, {
+      idPrefix: 'modal',
+      onSelectDepTask: (id) => openTaskDetail(id),
+    });
+    if (!built) return;
+    els.detailTaskCode.textContent = built.codeLabel;
+    els.detailDialogTitle.textContent = built.task.title;
+    els.detailDialogBody.replaceChildren(...built.bodyNodes);
   }
 
   function setupTabs() {
