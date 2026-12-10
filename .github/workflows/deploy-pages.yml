@@ -15,20 +15,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Pages yapılandır
+        uses: actions/configure-pages@v5
+
+      - name: public klasörünü yükle
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: "public"
+
   deploy:
+    needs: build
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Depoyu indir
-        uses: actions/checkout@v4
-      - name: Pages yapılandır
-        uses: actions/configure-pages@v5
-      - name: public klasörünü yükle
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: "public"
+      - name: Artifact indekslemesini bekle
+        run: sleep 10
+
       - name: GitHub Pages'e yayınla
         id: deployment
         uses: actions/deploy-pages@v4
