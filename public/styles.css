@@ -1178,7 +1178,6 @@ dialog::backdrop {
 }
 
 .today-sec {
-  grid-column: span 2;
   background: #f8fafc;
   border: 1px solid var(--border, #e2e8f0);
   border-radius: 10px;
@@ -1188,7 +1187,30 @@ dialog::backdrop {
   gap: 0.55rem;
 }
 
-.today-sec:nth-child(n + 4) {
+/* Üst sıra (1-2-3): Bu sprintteki görevlerim, Beklediklerim, Beni bekleyenler */
+.today-sec:nth-child(1) {
+  order: 1;
+  grid-column: span 2;
+}
+
+.today-sec:nth-child(2) {
+  order: 2;
+  grid-column: span 2;
+}
+
+.today-sec:nth-child(5) {
+  order: 3;
+  grid-column: span 2;
+}
+
+/* Alt sıra (4-5): Hemen başlayabileceklerim, Yanıtımı bekleyen talepler */
+.today-sec:nth-child(3) {
+  order: 4;
+  grid-column: span 3;
+}
+
+.today-sec:nth-child(4) {
+  order: 5;
   grid-column: span 3;
 }
 
@@ -1282,8 +1304,7 @@ dialog::backdrop {
   .today-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .today-sec,
-  .today-sec:nth-child(n + 4) {
+  .today-sec:nth-child(n) {
     grid-column: span 1;
   }
 }
@@ -1292,12 +1313,11 @@ dialog::backdrop {
   .today-grid {
     grid-template-columns: 1fr;
   }
-  .today-sec,
-  .today-sec:nth-child(n + 4) {
+  .today-sec:nth-child(n) {
     grid-column: span 1;
   }
 }
-.today-note{font-size:.75rem}
+
 .scope-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.scope-bar .is-on{outline:2px solid currentColor}
 .adv-filters{flex-basis:100%}.adv-filters summary{cursor:pointer;font-size:.85rem;margin:4px 0}
 .adv-inner{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding-top:6px}
