@@ -5,9 +5,12 @@
 [![JavaScript](https://img.shields.io/badge/Vanilla_JS-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](#)
 [![Node.js](https://img.shields.io/badge/Node.js-opsiyonel-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Firebase](https://img.shields.io/badge/Firebase_RTDB-opsiyonel-FFCA28?style=flat-square&logo=firebase&logoColor=black)](https://firebase.google.com/)
-[![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-yayında-222222?style=flat-square&logo=github&logoColor=white)](#-yayınlama-github-pages)
+[![Canlı panel](https://img.shields.io/badge/Canlı_panel-ozdizlekli.github.io-222222?style=flat-square&logo=github&logoColor=white)](https://ozdizlekli.github.io/edge-takip/)
+![Durum](https://img.shields.io/badge/Durum-aktif%20geliştirme-2ea44f?style=flat-square)
 
 **TÜBİTAK 2209-A** araştırma projemiz için geliştirdiğim, 3 kişilik ekibin işini tek ekranda toplayan görev ve ilerleme paneli. Projenin konusu *Kesintili Dağıtık Edge Sistemlerinde Bağlantı, Kaynak ve Girdi Erişilebilirliği Farkındalıklı Görev Atama ve Veri Senkronizasyonu*.
+
+> 🟢 **Proje devam ediyor.** Panel, ekibin gerçek iş planıyla her gün kullanılıyor. Ekran görüntüleri 26 Aralık 2026 tarihli canlı durumdur.
 
 Panel; 7 iş paketine (İP) bağlı **62 görevi**, bağımlılıklarını, 7 aylık takvimi ve ekip üyelerinin yükünü gösterir. **Derleme adımı, framework ve bağımlılık yoktur**: saf HTML, CSS ve JavaScript.
 
@@ -23,6 +26,8 @@ Panel; 7 iş paketine (İP) bağlı **62 görevi**, bağımlılıklarını, 7 ay
 | 🕸️ | **Bağımlılık ağı (DAG)** | Bir göreve tıklayınca önkoşulları, açtığı görevler ve aynı anda yürütülebilecek paralel görevler görünür. |
 | 🗓️ | **7 aylık çizelge** | Her iş paketinin ağırlığı, ölçüt, risk B-planı ve gün bazlı alt görevleri. |
 | 🙋 | **“Benim bugünüm”** | Aktif kullanıcıyı seçince, hemen başlayabileceği görevler ve gelen talepler öne çıkar. |
+| 🏃 | **Sprint takibi** | 28 haftalık plan 14 sprinte bölünür. Her sprintte kişi başına ~5 puan kapasite, plan ve gerçekleşen efor kalibre edilir. |
+| ✅ | **Efor ve “bitti” ölçütü (DoD)** | Her görevde gerçekleşen süre, sprint puanı, kabul kriteri, test kanıtı ve çapraz inceleme kaydı tutulur. |
 | 🔁 | **Devir ve görev isteme** | Başkasına görev atama ya da görev isteme talepleri onay/ret akışıyla ilerler, tüm hareketler kalıcı geçmişte tutulur. |
 | 🔔 | **Bekleme bildirimi (nudge)** | Bir göreve bağlı olarak bekleyen kişi, ilgilisine hatırlatma gönderir. |
 | 📄 | **PDF görev raporu** | Rapor, harici kütüphane olmadan tarayıcıda üretilip indirilir. |
@@ -30,29 +35,47 @@ Panel; 7 iş paketine (İP) bağlı **62 görevi**, bağımlılıklarını, 7 ay
 
 ## 🖥️ Ekranlar
 
-**Özet kartları:** ağırlıklı ilerleme, kalan süre, hipotez hazırlığı ve bekleyen talepler.
+Aşağıdakiler, canlı panelin gerçek proje verisiyle alınmış görüntüleridir.
+
+### Özet ve “Benim bugünüm”
+
+Ağırlıklı ilerleme, kalan süre, hipotez hazırlığı ve bekleyen talepler üstte durur. Aktif kullanıcı seçilince “Merhaba … — Sprint N, bugün” paneli, o kişinin sprinttek görevlerini, onu bekleyenleri ve hemen başlayabileceklerini toplar.
 
 <p align="center">
-  <img src="docs/01-ozet.png" width="100%" alt="Özet kartları"/>
+  <img src="docs/01-ozet-ve-bugun.png" width="100%" alt="Özet kartları ve Benim bugünüm paneli"/>
 </p>
 
-**Görev panosu**
+### Görev panosu
+
+Dört sütunlu pano. Her kartta iş paketi, sprint, sorumlu, paralel/sıralı etiketi, gecikme ve beklenen önkoşul görünür.
 
 <p align="center">
   <img src="docs/02-gorev-panosu.png" width="100%" alt="Görev panosu"/>
 </p>
 
-| Bağımlılık ağı | 7 aylık çizelge |
-|:---:|:---:|
-| <img src="docs/03-bagimlilik.png" width="100%" alt="Bağımlılık ağı"/> | <img src="docs/04-zaman-cizelgesi.png" width="100%" alt="Zaman çizelgesi"/> |
-| Önkoşullar, açılan görevler ve paralel akış. | İP ağırlıkları, ölçütler ve risk B-planı. |
+### Bağımlılık ağı
+
+Görevler iş paketlerine göre sütunlara dizilir. Bir göreve tıklayınca önkoşulları, onu bekleyenler ve paralel yürütülebilenler vurgulanır.
 
 <p align="center">
-  <img src="docs/05-mobil.png" width="280" alt="Mobil görünüm"/>
-  <br/><sub>Mobil görünüm</sub>
+  <img src="docs/03-bagimlilik.png" width="85%" alt="Bağımlılık ağı"/>
 </p>
 
-> Ekran görüntüleri projenin varsayılan plan verisiyle alınmıştır.
+### 7 aylık çizelge ve sprint planı
+
+İş paketlerinin ağırlığı ve ilerlemesi, risk B-planları, 14 sprintlik yerleşim ve kişi başı efor.
+
+<p align="center">
+  <img src="docs/04-zaman-cizelgesi.png" width="100%" alt="Zaman çizelgesi ve sprint planı"/>
+</p>
+
+### Görev detayı
+
+Durum taşıma, gerçek efor ve DoD kaydı, bağımlılıklar, başkasına atama ya da görev isteme tek pencerede.
+
+<p align="center">
+  <img src="docs/05-gorev-detayi.png" width="45%" alt="Görev detayı penceresi"/>
+</p>
 
 ---
 
