@@ -12,7 +12,7 @@
 
 > 🟢 **Proje devam ediyor.** Panel, ekibin gerçek iş planıyla her gün kullanılıyor. Ekran görüntüleri 26 Aralık 2026 tarihli canlı durumdur.
 
-Panel; 7 iş paketine (İP) bağlı **62 görevi**, bağımlılıklarını, 7 aylık takvimi ve ekip üyelerinin yükünü gösterir. **Derleme adımı, framework ve bağımlılık yoktur**: saf HTML, CSS ve JavaScript.
+Panel; 7 iş paketine (İP) bağlı **86 görevi**, bağımlılıklarını, 7 aylık takvimi ve ekip üyelerinin yükünü gösterir. **Derleme adımı, framework ve bağımlılık yoktur**: saf HTML, CSS ve JavaScript.
 
 ---
 
@@ -136,7 +136,7 @@ edge-takip/
 │   ├── index.html            # Sayfa iskeleti ve sekmeler
 │   ├── styles.css, mobile.css
 │   └── js/
-│       ├── seed-data.js      # Ekip, iş paketleri ve 62 görevin varsayılan planı
+│       ├── seed-data.js      # Ekip, iş paketleri ve 86 görevin varsayılan planı
 │       ├── store.js          # Durum yönetimi, kalıcılık (bulut / disk / tarayıcı)
 │       ├── dates.js          # Takvim ve gecikme hesapları
 │       ├── pdf-export.js     # Kütüphanesiz PDF raporu

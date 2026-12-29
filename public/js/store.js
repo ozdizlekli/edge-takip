@@ -119,6 +119,10 @@
         if (remote && Array.isArray(remote.tasks)) {
           this.state = this.normalizeState(remote);
           this.writeLocalStorage(this.state);
+          if (this.migrated) {
+            this.migrated = false;
+            await this.persist();
+          }
         } else {
           await this.persist();
         }
@@ -191,11 +195,13 @@
       this.cloudUrl = this.resolveInitialCloudUrl();
 
       let loaded = null;
+      let cloudLoaded = false;
 
       if (this.cloudUrl) {
         const cloudData = await this.fetchCloudState();
         if (cloudData) {
           loaded = cloudData;
+          cloudLoaded = true;
         }
         this.storageMode = 'cloud+local';
       }
@@ -233,7 +239,8 @@
       this.writeLocalStorage(this.state);
       if (this.migrated) {
         this.migrated = false;
-        await this.persist();
+        // Buluta ulaşılamadıysa eski yerel kopyayı ekibin verisinin üzerine yazma.
+        if (!this.cloudUrl || cloudLoaded) await this.persist();
       }
       this.notify({ type: 'init' });
       this.startLivePolling();
@@ -261,6 +268,10 @@
         this.state = this.normalizeState(remote);
         this.state.activeMemberId = activeMemberId;
         this.writeLocalStorage(this.state);
+        if (this.migrated) {
+          this.migrated = false;
+          await this.persist();
+        }
         this.notify({ type: 'remote-sync' });
       }
     }
@@ -269,27 +280,78 @@
       const { createInitialProjectState } = global.EdgeTrackerSeed;
       const base = createInitialProjectState(raw.projectStartDate || '2026-11-24');
       if ((raw.version || 1) < base.version) {
-        const live = new Map((raw.tasks || []).map((t) => [t.id, t]));
+        const liveTasks = raw.tasks || [];
+        const live = new Map(liveTasks.map((t) => [t.id, t]));
+        const baseIds = new Set(base.tasks.map((t) => t.id));
+
+        // Parçalara bölünen görevler: 'G-3.1' -> ['G-3.1/1', 'G-3.1/2']
+        const partsOf = new Map();
+        base.tasks.forEach((t) => {
+          const parentId = t.id.split('/')[0];
+          if (parentId === t.id) return;
+          if (!partsOf.has(parentId)) partsOf.set(parentId, []);
+          partsOf.get(parentId).push(t);
+        });
+
+        const copyRecord = (t, o) => {
+          if (o.comments) t.comments = o.comments;
+          if (o.actualHours != null) t.actualHours = o.actualHours;
+          if (o.points != null) t.points = o.points;
+          if (o.acceptanceDone != null) t.acceptanceDone = o.acceptanceDone;
+          if (o.reviewDone != null) t.reviewDone = o.reviewDone;
+          if (o.reviewerId) t.reviewerId = o.reviewerId;
+          if (o.evidenceNote) t.evidenceNote = o.evidenceNote;
+        };
+
         base.tasks.forEach((t) => {
           const o = live.get(t.id);
-          if (o) {
-            t.status = o.status || t.status;
-            if (o.comments) t.comments = o.comments;
-            if (o.actualHours != null) t.actualHours = o.actualHours;
-            if (o.points != null) t.points = o.points;
-            if (o.acceptanceDone != null) t.acceptanceDone = o.acceptanceDone;
-            if (o.reviewDone != null) t.reviewDone = o.reviewDone;
-            if (o.reviewerId) t.reviewerId = o.reviewerId;
-            if (o.evidenceNote) t.evidenceNote = o.evidenceNote;
-          }
+          if (!o) return;
+          t.status = o.status || t.status;
+          // Başlanmış ya da bitmiş iş, onu yapan kişide kalır; başlanmamış iş yeni plana geçer.
+          if (o.ownerId && t.status !== 'yapilacak') t.ownerId = o.ownerId;
+          copyRecord(t, o);
         });
-        base.activityLog = [{ id: `LOG-${Date.now()}-mig`, timestamp: new Date().toISOString(), actorId: 'sila', type: 'system', message: 'Sprint planı v2 yüklendi: 62 görev, 14 sprint, dengeli görev dağılımı ve Secure Update görevleri. Mevcut durumlar korundu.' }, ...(raw.activityLog || [])];
+
+        // Bölünen görevin canlı kaydı kaybolmaz: biten görevin bütün parçaları biter,
+        // başlanmış görevin kaydı onu yapan kişinin parçasına geçer.
+        const mainPartOf = (parentId) => {
+          const parts = partsOf.get(parentId);
+          const o = live.get(parentId);
+          return parts.find((p) => o && p.ownerId === o.ownerId) || parts[0];
+        };
+        partsOf.forEach((parts, parentId) => {
+          const o = live.get(parentId);
+          if (!o) return;
+          const main = mainPartOf(parentId);
+          if (o.status === 'tamamlandi') parts.forEach((p) => { p.status = 'tamamlandi'; });
+          else if (o.status && o.status !== 'yapilacak') main.status = o.status;
+          copyRecord(main, o);
+          delete main.points; // Puan bütün göreve aitti, parçanın saatinden yeniden hesaplanır.
+        });
+
+        const isSplit = (id) => partsOf.has(id) && !baseIds.has(id);
+        const remapDeps = (ids) => [
+          ...new Set((ids || []).flatMap((id) => (isSplit(id) ? partsOf.get(id).map((p) => p.id) : [id]))),
+        ];
+        const remapRef = (item) => {
+          const next = cloneValue(item);
+          if (isSplit(next.taskId)) next.taskId = mainPartOf(next.taskId).id;
+          if (next.blockedTaskIds) next.blockedTaskIds = remapDeps(next.blockedTaskIds);
+          return next;
+        };
+
+        // Panelden elle eklenen görevler planda yoktur, olduğu gibi taşınır.
+        liveTasks
+          .filter((t) => !baseIds.has(t.id) && !partsOf.has(t.id))
+          .forEach((t) => base.tasks.push({ ...cloneValue(t), dependsOn: remapDeps(t.dependsOn) }));
+
+        base.activityLog = [{ id: `LOG-${Date.now()}-mig`, timestamp: new Date().toISOString(), actorId: 'hilal', type: 'system', message: `Görev planı v3 yüklendi: ${base.tasks.length} görev. Büyük görevler tek sahipli parçalara bölündü, teknik iş üç kişiye eşit dağıtıldı. Mevcut durumlar korundu.` }, ...(raw.activityLog || [])];
         this.migrated = true;
         return {
           ...base,
           projectStartDate: raw.projectStartDate || base.projectStartDate,
-          requests: Array.isArray(raw.requests) ? cloneValue(raw.requests) : [],
-          nudges: Array.isArray(raw.nudges) ? cloneValue(raw.nudges) : [],
+          requests: Array.isArray(raw.requests) ? raw.requests.map(remapRef) : [],
+          nudges: Array.isArray(raw.nudges) ? raw.nudges.map(remapRef) : [],
           activeMemberId: this.getLocalActiveMember(),
         };
       }
