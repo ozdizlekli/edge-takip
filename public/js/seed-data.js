@@ -6,37 +6,37 @@
       id: 'sila',
       name: 'Zehra Sıla Özdizlekli',
       shortName: 'Sıla',
-      role: 'Veri Hazırlama/Doğrulama, Senkronizasyon & Ağ/Simülasyon Altyapısı',
+      role: 'Quorum/Fencing, Veri Kalitesi, Ağ Ortamı & PKI',
       color: '#0f766e',
       bgSoft: '#ccfbf1',
       borderColor: '#14b8a6',
       initials: 'ZS',
       focusSummary:
-        'Birincil odak: Veri hazırlama/doğrulama (G-1.5), içerik adresli blok deposu ve Docker/tc-netem simülasyon altyapısı. Paylaşılan sorumluluklar: Quorum/fencing çapraz geliştirmesi; Secure Update indirme/staging; fiziksel prototip entegrasyonu.',
+        'Her alanda teknik payı var. Sahiplik: quorum/fencing. Veri: kalite kapısı ve temel aktarım politikaları. Atama: netem ortamı, Statik/Greedy, ablasyon. Güvenlik: kök CA, oturum sürdürme, rollback. Fiziksel: SBC ağ geçidi. Analiz: istatistik.',
     },
     {
       id: 'hilal',
       name: 'Hilal Ay',
       shortName: 'Hilal',
-      role: 'Task Lifecycle, Middleware Sözleşmeleri, Görev Sahipliği & Güvenlik Mimarisi',
+      role: 'Olay Günlüğü/Blok Deposu, PQC Profilleri, Secure Update & CBBA',
       color: '#4338ca',
       bgSoft: '#e0e7ff',
       borderColor: '#6366f1',
       initials: 'HA',
       focusSummary:
-        'Birincil odak: Task lifecycle, middleware sözleşmeleri, görev sahipliği (G-2.1/G-2.3) ve PKI/PQC güvenlik mimarisi. Paylaşılan sorumluluklar: δ-CRDT/event log tasarım incelemesi; Secure Update imza/sürüm güvenliği; bütünleşik testler.',
+        'Her alanda teknik payı var. Sahiplik: koordinatör kaybı testleri. Veri: olay günlüğü, blok deposu, uyarlanabilir politika. Atama: CBBA, bağlantı riski, hata senaryoları. Güvenlik: PQC profilleri, H3 ölçümü, imzalı manifest, A/B kurulum. Fiziksel: ESP32-C6 yazılımı. Analiz: ölçek simülasyonu, rapor.',
     },
     {
       id: 'fatmanur',
       name: 'Fatmanur Bulut',
       shortName: 'Fatmanur',
-      role: 'Görev Atama Algoritmaları, Maliyet Modeli, İş Yükü & Deneysel Karşılaştırma',
+      role: 'δ-CRDT, Özgün Atama, CRL/PQC Ölçümü & Deney Koşucusu',
       color: '#b45309',
       bgSoft: '#fef3c7',
       borderColor: '#f59e0b',
       initials: 'FB',
       focusSummary:
-        'Birincil odak: Görev atama algoritmaları (H1), kaynak/bağlantı maliyet modeli (H2), WfBench/Alibaba iş yükü ve 30 tekrarlı deneysel karşılaştırma. Paylaşılan sorumluluklar: Veri iş yükü doğrulama; PQC ve Secure Update kaynak/performans ölçümleri; H1/H2/HDC analizine katkı.',
+        'Her alanda teknik payı var. Sahiplik: ağ bölünmesi testleri. Veri: δ-CRDT, parçalı aktarım, H2 ölçümü. Atama: HEFT, CC-OPI, özgün maliyet modeli. Güvenlik: imzalı CRL, PQC maliyeti, update indirme. Fiziksel: ölçüm düzeneği. Analiz: 30 tekrar koşucusu, HDC.',
     },
   ];
 
@@ -342,13 +342,13 @@
         "dependsOn": [
           "G-1.4"
         ],
-        "startDay": 19,
+        "startDay": 33,
         "durationDays": 9,
         "effortHours": 8,
         "priority": "normal",
         "hypothesis": "Genel",
-        "sprintStart": 2,
-        "sprintEnd": 2,
+        "sprintStart": 3,
+        "sprintEnd": 3,
         "description": "Algoritma karşılaştırma varsayımlarının mimari/veri sözleşmesiyle tutarlılık incelemesi Eş inceleme/çapraz çalışma görevi (G-1.4a); ana görev: G-1.4.",
         "deliverable": "Algoritma karşılaştırma varsayımlarının mimari/veri sözleşmesiyle tutarlılık incelemesi",
         "parallelNote": "Ana görevle iç içe yürür."
@@ -387,13 +387,13 @@
         "dependsOn": [
           "G-2.1"
         ],
-        "startDay": 47,
+        "startDay": 61,
         "durationDays": 9,
         "effortHours": 8,
         "priority": "normal",
         "hypothesis": "Mimari",
-        "sprintStart": 4,
-        "sprintEnd": 4,
+        "sprintStart": 5,
+        "sprintEnd": 5,
         "description": "Görev atama girdileri ve rutin idempotency davranış testleri Eş inceleme/çapraz çalışma görevi (G-2.1a); ana görev: G-2.1.",
         "deliverable": "Görev atama girdileri ve rutin idempotency davranış testleri",
         "parallelNote": "Ana görevle iç içe yürür."
@@ -431,82 +431,126 @@
         "dependsOn": [
           "G-2.2"
         ],
-        "startDay": 47,
+        "startDay": 61,
         "durationDays": 9,
         "effortHours": 8,
         "priority": "normal",
         "hypothesis": "Mimari",
-        "sprintStart": 4,
-        "sprintEnd": 4,
+        "sprintStart": 5,
+        "sprintEnd": 5,
         "description": "Quorum/fencing test senaryoları ve eski yetkiyle sonuç reddi doğrulaması Eş inceleme/çapraz çalışma görevi (G-2.2a); ana görev: G-2.2.",
         "deliverable": "Quorum/fencing test senaryoları ve eski yetkiyle sonuç reddi doğrulaması",
         "parallelNote": "Ana görevle iç içe yürür."
       },
       {
-        "id": "G-2.3",
+        "id": "G-2.3/1",
         "ipNo": 2,
-        "title": "Geçici Koordinatör Kaybı & Ağ Bölünmesi Birim Testleri",
-        "description": "Koordinatör koptuğunda bağlı bileşenlerde yerel kararların sürmesi, kopan azınlığın yeni epoch üretememesi ve ağ birleşince yetkisiz işlemlerin reddedilmesi test paketi (İP 2 başarı ölçütü).",
+        "title": "Koordinatör Kaybı Testleri",
+        "description": "Koordinatör koptuğunda bağlı bileşenlerde yerel kararların sürdüğünü sınayan test paketi.",
         "ownerId": "hilal",
         "coOwnerIds": [],
         "status": "yapilacak",
-        "executionType": "sirali",
-        "parallelNote": "İP 2 kapanış kapısı; G-6.1 entegrasyonunun doğrudan önkoşulu.",
+        "executionType": "paralel",
+        "parallelNote": "G-2.3 görevinin 1. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
         "dependsOn": [
           "G-2.2"
         ],
-        "startDay": 42,
-        "durationDays": 12,
-        "effortHours": 18,
+        "startDay": 56,
+        "durationDays": 26,
+        "effortHours": 10,
         "priority": "kritik",
         "hypothesis": "Mimari",
-        "deliverable": "Geçen sahiplik birim ve ağ bölünmesi test süiti (%15 İP 2)",
-        "sprintStart": 4,
-        "sprintEnd": 4
+        "deliverable": "Koordinatör kaybı test süiti",
+        "sprintStart": 5,
+        "sprintEnd": 6
+      },
+      {
+        "id": "G-2.3/2",
+        "ipNo": 2,
+        "title": "Ağ Bölünmesi ve Yeniden Birleşme Testleri",
+        "description": "Kopan azınlığın yeni epoch üretemediğini ve ağ birleşince yetkisiz işlemlerin reddedildiğini sınayan test paketi.",
+        "ownerId": "fatmanur",
+        "coOwnerIds": [],
+        "status": "yapilacak",
+        "executionType": "paralel",
+        "parallelNote": "G-2.3 görevinin 2. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
+        "dependsOn": [
+          "G-2.2"
+        ],
+        "startDay": 56,
+        "durationDays": 12,
+        "effortHours": 8,
+        "priority": "kritik",
+        "hypothesis": "Mimari",
+        "deliverable": "Ağ bölünmesi ve birleşme test süiti",
+        "sprintStart": 5,
+        "sprintEnd": 5
       },
       {
         "id": "G-2.3a",
         "ipNo": 2,
         "title": "Ağ bölünmesi senaryoları için test izleri ve ağ koşulu hazırlığı",
-        "ownerId": "sila",
+        "ownerId": "fatmanur",
         "coOwnerIds": [],
         "status": "yapilacak",
         "executionType": "paralel",
         "dependsOn": [
-          "G-2.3"
+          "G-2.3/1"
         ],
-        "startDay": 47,
+        "startDay": 75,
         "durationDays": 9,
         "effortHours": 8,
         "priority": "normal",
         "hypothesis": "Mimari",
-        "sprintStart": 4,
-        "sprintEnd": 4,
+        "sprintStart": 6,
+        "sprintEnd": 6,
         "description": "Ağ bölünmesi senaryoları için test izleri ve ağ koşulu hazırlığı Eş inceleme/çapraz çalışma görevi (G-2.3a); ana görev: G-2.3.",
         "deliverable": "Ağ bölünmesi senaryoları için test izleri ve ağ koşulu hazırlığı",
         "parallelNote": "Ana görevle iç içe yürür."
       },
       {
-        "id": "G-3.1",
+        "id": "G-3.1/1",
         "ipNo": 3,
-        "title": "δ-CRDT Durum Eşitleme & Olay Günlüğü (Event Log) Motoru",
-        "description": "Birleştirilebilir görev/ilerleme durumları için delta-CRDT ve olay günlüğü replikasyonu; uzun kesintide eksik log yoksa son tam durum kopyası aktarımı B-planı ile birlikte geliştirilir.",
+        "title": "δ-CRDT Durum Birleştirme",
+        "description": "Birleştirilebilir görev ve ilerleme durumları için delta-CRDT birleştirme kuralları ve testleri. source_incarnation_id ve kanonik özet kararına bağlıdır.",
+        "ownerId": "fatmanur",
+        "coOwnerIds": [],
+        "status": "yapilacak",
+        "executionType": "paralel",
+        "parallelNote": "G-3.1 görevinin 1. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
+        "dependsOn": [
+          "G-1.2"
+        ],
+        "startDay": 28,
+        "durationDays": 40,
+        "effortHours": 18,
+        "priority": "kritik",
+        "hypothesis": "H2",
+        "deliverable": "δ-CRDT birleştirme modülü",
+        "sprintStart": 3,
+        "sprintEnd": 5
+      },
+      {
+        "id": "G-3.1/2",
+        "ipNo": 3,
+        "title": "Olay Günlüğü ve Eksik Kayıt Bulma",
+        "description": "Olay günlüğü replikasyonu, eksik kayıtların bulunması ve günlük yetmezse son tam durum kopyasının aktarılması.",
         "ownerId": "hilal",
         "coOwnerIds": [],
         "status": "yapilacak",
         "executionType": "paralel",
-        "parallelNote": "G-2.2 ile paralel yürütülür (Hilal İP 3’ü ilerletirken Sıla İP 2 çekirdeğini tamamlar).",
+        "parallelNote": "G-3.1 görevinin 2. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
         "dependsOn": [
           "G-1.2"
         ],
-        "startDay": 56,
+        "startDay": 28,
         "durationDays": 26,
-        "effortHours": 32,
+        "effortHours": 14,
         "priority": "kritik",
         "hypothesis": "H2",
-        "deliverable": "δ-CRDT birleştirme + eksik delta/log keşif modülü",
-        "sprintStart": 5,
-        "sprintEnd": 6
+        "deliverable": "Olay günlüğü ve eksik delta/log keşif modülü",
+        "sprintStart": 3,
+        "sprintEnd": 4
       },
       {
         "id": "G-3.1a",
@@ -517,7 +561,8 @@
         "status": "yapilacak",
         "executionType": "paralel",
         "dependsOn": [
-          "G-3.1"
+          "G-3.1/1",
+          "G-3.1/2"
         ],
         "startDay": 75,
         "durationDays": 9,
@@ -531,37 +576,59 @@
         "parallelNote": "Ana görevle iç içe yürür."
       },
       {
-        "id": "G-3.2",
+        "id": "G-3.2/1",
         "ipNo": 3,
-        "title": "İçerik Adresli (Hash) Blok Deposu & Parçalı Aktarım",
-        "description": "Görev girdi ve çıktılarının SHA-256 içerik adresiyle parçalanması, bütünlük doğrulaması ve bağlantı kesilip döndüğünde yalnızca eksik parçaların istenmesi (Şekil 2.1 senaryosu).",
-        "ownerId": "sila",
+        "title": "İçerik Adresli Blok Deposu",
+        "description": "Girdi ve çıktıların SHA-256 içerik adresiyle parçalanıp saklanması ve bütünlük doğrulaması.",
+        "ownerId": "hilal",
         "coOwnerIds": [],
         "status": "yapilacak",
-        "executionType": "sirali",
-        "parallelNote": "G-3.1 üzerinde çalışır; G-4.1 Docker ortamıyla aynı dönemde tamamlanır.",
+        "executionType": "paralel",
+        "parallelNote": "G-3.2 görevinin 1. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
         "dependsOn": [
-          "G-3.1"
+          "G-1.2"
         ],
-        "startDay": 56,
+        "startDay": 42,
         "durationDays": 26,
-        "effortHours": 26,
+        "effortHours": 14,
         "priority": "yuksek",
         "hypothesis": "H2",
-        "deliverable": "Hash doğrulamalı parçalı blok aktarım protokolü",
-        "sprintStart": 5,
-        "sprintEnd": 6
+        "deliverable": "Hash doğrulamalı blok deposu",
+        "sprintStart": 4,
+        "sprintEnd": 5
+      },
+      {
+        "id": "G-3.2/2",
+        "ipNo": 3,
+        "title": "Parçalı Aktarım ve Kaldığı Yerden Devam",
+        "description": "Bağlantı kesilip döndüğünde yalnızca eksik parçaların istenmesi. Blok deposu arayüzüne karşı geliştirilir.",
+        "ownerId": "fatmanur",
+        "coOwnerIds": [],
+        "status": "yapilacak",
+        "executionType": "paralel",
+        "parallelNote": "G-3.2 görevinin 2. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
+        "dependsOn": [
+          "G-1.2"
+        ],
+        "startDay": 42,
+        "durationDays": 26,
+        "effortHours": 12,
+        "priority": "yuksek",
+        "hypothesis": "H2",
+        "deliverable": "Kesintiye dayanıklı parçalı aktarım protokolü",
+        "sprintStart": 4,
+        "sprintEnd": 5
       },
       {
         "id": "G-3.2a",
         "ipNo": 3,
         "title": "Hash doğrulama ve blok aktarım performans ölçümleri",
-        "ownerId": "hilal",
+        "ownerId": "fatmanur",
         "coOwnerIds": [],
         "status": "yapilacak",
         "executionType": "paralel",
         "dependsOn": [
-          "G-3.2"
+          "G-3.2/1"
         ],
         "startDay": 75,
         "durationDays": 9,
@@ -575,27 +642,75 @@
         "parallelNote": "Ana görevle iç içe yürür."
       },
       {
-        "id": "G-3.3",
+        "id": "G-3.3/1",
         "ipNo": 3,
-        "title": "Kısa Bağlantı Aktarım Politikaları & Uyarlanabilir Önceliklendirme (H2)",
-        "description": "Sabit öncelik, deadline, fayda/bayt ve bekleyen görevin eksik girdisini öne alan uyarlanabilir politikanın uygulanması; kritik yetki mesajlarının zorunlu korunması ve tam durum/log/düz delta/öncelikli delta kıyaslaması.",
-        "ownerId": "fatmanur",
+        "title": "Sabit Öncelik, Deadline ve Fayda/Bayt Politikaları",
+        "description": "Uyarlanabilir politikanın karşılaştırılacağı üç temel aktarım politikası.",
+        "ownerId": "sila",
         "coOwnerIds": [],
         "status": "yapilacak",
-        "executionType": "sirali",
-        "parallelNote": "H2 hipotezinin ana çıktısı; G-4.3 ve G-6.1’i doğrudan besler.",
+        "executionType": "paralel",
+        "parallelNote": "G-3.3 görevinin 1. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
         "dependsOn": [
-          "G-3.1",
-          "G-3.2"
+          "G-1.2"
         ],
         "startDay": 56,
         "durationDays": 26,
-        "effortHours": 30,
+        "effortHours": 16,
         "priority": "kritik",
         "hypothesis": "H2",
-        "deliverable": "Uyarlanabilir senkronizasyon politikası + H2 ön deney sonuçları",
+        "deliverable": "Üç temel aktarım politikası",
         "sprintStart": 5,
         "sprintEnd": 6
+      },
+      {
+        "id": "G-3.3/2",
+        "ipNo": 3,
+        "title": "Uyarlanabilir Önceliklendirme Politikası",
+        "description": "Bekleyen görevin eksik girdisini öne alan politika; kritik yetki mesajları zorunlu olarak korunur.",
+        "ownerId": "hilal",
+        "coOwnerIds": [],
+        "status": "yapilacak",
+        "executionType": "paralel",
+        "parallelNote": "G-3.3 görevinin 2. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
+        "dependsOn": [
+          "G-3.1/1",
+          "G-3.1/2",
+          "G-3.2/1"
+        ],
+        "startDay": 70,
+        "durationDays": 12,
+        "effortHours": 8,
+        "priority": "kritik",
+        "hypothesis": "H2",
+        "deliverable": "Uyarlanabilir senkronizasyon politikası",
+        "sprintStart": 6,
+        "sprintEnd": 6
+      },
+      {
+        "id": "G-3.3/3",
+        "ipNo": 3,
+        "title": "H2 Ön Deneyi ve Ölçümü",
+        "description": "Aktarım politikalarının aynı eksik girdiler ve aynı bağlantı süresiyle karşılaştırılması; tam durum, log, düz delta ve öncelikli delta kıyaslaması.",
+        "ownerId": "fatmanur",
+        "coOwnerIds": [],
+        "status": "yapilacak",
+        "executionType": "paralel",
+        "parallelNote": "G-3.3 görevinin 3. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
+        "dependsOn": [
+          "G-3.2/2",
+          "G-3.3/1",
+          "G-3.3/2",
+          "G-4.1/1"
+        ],
+        "startDay": 84,
+        "durationDays": 12,
+        "effortHours": 6,
+        "priority": "kritik",
+        "hypothesis": "H2",
+        "deliverable": "H2 ön deney sonuçları",
+        "sprintStart": 7,
+        "sprintEnd": 7
       },
       {
         "id": "G-3.3a",
@@ -606,40 +721,63 @@
         "status": "yapilacak",
         "executionType": "paralel",
         "dependsOn": [
-          "G-3.3"
+          "G-3.3/2",
+          "G-3.3/3"
         ],
-        "startDay": 75,
+        "startDay": 103,
         "durationDays": 9,
         "effortHours": 8,
         "priority": "normal",
         "hypothesis": "H2",
-        "sprintStart": 6,
-        "sprintEnd": 6,
+        "sprintStart": 8,
+        "sprintEnd": 8,
         "description": "Aktarım politikaları için eksik girdi ve bağlantı penceresi senaryoları Eş inceleme/çapraz çalışma görevi (G-3.3a); ana görev: G-3.3.",
         "deliverable": "Aktarım politikaları için eksik girdi ve bağlantı penceresi senaryoları",
         "parallelNote": "Ana görevle iç içe yürür."
       },
       {
-        "id": "G-4.1",
+        "id": "G-4.1/1",
         "ipNo": 4,
-        "title": "4–8 Düğümlü Docker + Linux tc/netem Hata Enjeksiyon Ortamı",
-        "description": "Konteynerler arası gecikme, paket kaybı, bant genişliği kısıtı, bağlantı kesintisi, split-brain ağ bölünmesi, yeniden bağlanma ve CPU/RAM kısıtlarını senaryolaştıran tekrarlanabilir test koşucusu.",
+        "title": "Docker + tc/netem Ağ Ortamı",
+        "description": "4–8 konteynerli ağ; gecikme, paket kaybı, bant genişliği ve CPU/RAM kısıtları.",
         "ownerId": "sila",
         "coOwnerIds": [],
         "status": "yapilacak",
         "executionType": "paralel",
-        "parallelNote": "G-3.2 ve G-4.2 ile aynı anda geliştirilir; tüm deneylerin zemini.",
+        "parallelNote": "G-4.1 görevinin 1. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
         "dependsOn": [
           "G-1.4"
         ],
-        "startDay": 84,
-        "durationDays": 26,
-        "effortHours": 32,
+        "startDay": 56,
+        "durationDays": 12,
+        "effortHours": 20,
         "priority": "kritik",
         "hypothesis": "Genel",
-        "deliverable": "Docker Compose + tc/netem otomatik hata enjeksiyon altyapısı",
-        "sprintStart": 7,
-        "sprintEnd": 8
+        "deliverable": "Docker Compose + tc/netem altyapısı",
+        "sprintStart": 5,
+        "sprintEnd": 5
+      },
+      {
+        "id": "G-4.1/2",
+        "ipNo": 4,
+        "title": "Hata Senaryosu Koşucusu",
+        "description": "Bağlantı kesintisi, ağ bölünmesi, yeniden bağlanma ve düğüm çökmesini tekrarlanabilir biçimde çalıştıran koşucu.",
+        "ownerId": "hilal",
+        "coOwnerIds": [],
+        "status": "yapilacak",
+        "executionType": "paralel",
+        "parallelNote": "G-4.1 görevinin 2. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
+        "dependsOn": [
+          "G-4.1/1"
+        ],
+        "startDay": 70,
+        "durationDays": 12,
+        "effortHours": 12,
+        "priority": "kritik",
+        "hypothesis": "Genel",
+        "deliverable": "Otomatik hata enjeksiyon koşucusu",
+        "sprintStart": 6,
+        "sprintEnd": 6
       },
       {
         "id": "G-4.1a",
@@ -650,41 +788,111 @@
         "status": "yapilacak",
         "executionType": "paralel",
         "dependsOn": [
-          "G-4.1"
+          "G-4.1/1",
+          "G-4.1/2"
         ],
-        "startDay": 103,
+        "startDay": 89,
         "durationDays": 9,
         "effortHours": 8,
         "priority": "normal",
         "hypothesis": "Genel",
-        "sprintStart": 8,
-        "sprintEnd": 8,
+        "sprintStart": 7,
+        "sprintEnd": 7,
         "description": "Algoritma deneyleri için sabitlenmiş workload ve koşu konfigürasyonları Eş inceleme/çapraz çalışma görevi (G-4.1a); ana görev: G-4.1.",
         "deliverable": "Algoritma deneyleri için sabitlenmiş workload ve koşu konfigürasyonları",
         "parallelNote": "Ana görevle iç içe yürür."
       },
       {
-        "id": "G-4.2",
+        "id": "G-4.2/1",
         "ipNo": 4,
-        "title": "Referans Görev Atama Algoritmaları (Statik, Greedy, HEFT, CBBA, CC-OPI)",
-        "description": "Aynı görev/bağlantı izlerinde çalıştırılacak 5 referans atama algoritmasının merkezi/dağıtık bilgi varsayımları açıkça işaretlenerek kodlanması.",
+        "title": "Statik ve Greedy Atama",
+        "description": "H1 karşılaştırmasının iki temel algoritması ve karar anı bilgi kayıtlayıcısı.",
+        "ownerId": "sila",
+        "coOwnerIds": [],
+        "status": "yapilacak",
+        "executionType": "paralel",
+        "parallelNote": "G-4.2 görevinin 1. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
+        "dependsOn": [
+          "G-1.3",
+          "G-1.4"
+        ],
+        "startDay": 70,
+        "durationDays": 26,
+        "effortHours": 10,
+        "priority": "yuksek",
+        "hypothesis": "H1",
+        "deliverable": "Statik ve Greedy modülleri + karar anı bilgi kayıtlayıcısı",
+        "sprintStart": 6,
+        "sprintEnd": 7
+      },
+      {
+        "id": "G-4.2/2",
+        "ipNo": 4,
+        "title": "HEFT Atama",
+        "description": "HEFT referans algoritması; merkezi bilgi varsayımları açıkça işaretlenir.",
         "ownerId": "fatmanur",
         "coOwnerIds": [],
         "status": "yapilacak",
         "executionType": "paralel",
-        "parallelNote": "G-4.1 kurulurken algoritmalar iz/simülatör arayüzünde geliştirilir.",
+        "parallelNote": "G-4.2 görevinin 2. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
+        "dependsOn": [
+          "G-1.3",
+          "G-1.4"
+        ],
+        "startDay": 70,
+        "durationDays": 12,
+        "effortHours": 8,
+        "priority": "yuksek",
+        "hypothesis": "H1",
+        "deliverable": "HEFT modülü",
+        "sprintStart": 6,
+        "sprintEnd": 6
+      },
+      {
+        "id": "G-4.2/3",
+        "ipNo": 4,
+        "title": "CBBA Atama",
+        "description": "CBBA referans algoritması; dağıtık bilgi ve mesaj maliyeti kaydedilir.",
+        "ownerId": "hilal",
+        "coOwnerIds": [],
+        "status": "yapilacak",
+        "executionType": "paralel",
+        "parallelNote": "G-4.2 görevinin 3. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
         "dependsOn": [
           "G-1.3",
           "G-1.4"
         ],
         "startDay": 84,
-        "durationDays": 26,
-        "effortHours": 34,
+        "durationDays": 12,
+        "effortHours": 8,
         "priority": "yuksek",
         "hypothesis": "H1",
-        "deliverable": "5 referans algoritma modülü + karar anı bilgi kayıtlayıcısı",
+        "deliverable": "CBBA modülü",
         "sprintStart": 7,
-        "sprintEnd": 8
+        "sprintEnd": 7
+      },
+      {
+        "id": "G-4.2/4",
+        "ipNo": 4,
+        "title": "CC-OPI Tabanlı Atama",
+        "description": "CC-OPI tabanlı olay güdümlü yeniden planlama uyarlaması; gerekli bilgi yoksa koşul uygulanamaz olarak kaydedilir.",
+        "ownerId": "fatmanur",
+        "coOwnerIds": [],
+        "status": "yapilacak",
+        "executionType": "paralel",
+        "parallelNote": "G-4.2 görevinin 4. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
+        "dependsOn": [
+          "G-1.3",
+          "G-1.4"
+        ],
+        "startDay": 84,
+        "durationDays": 12,
+        "effortHours": 8,
+        "priority": "yuksek",
+        "hypothesis": "H1",
+        "deliverable": "CC-OPI uyarlama modülü",
+        "sprintStart": 7,
+        "sprintEnd": 7
       },
       {
         "id": "G-4.2a",
@@ -695,42 +903,90 @@
         "status": "yapilacak",
         "executionType": "paralel",
         "dependsOn": [
-          "G-4.2"
+          "G-4.2/1",
+          "G-4.2/2",
+          "G-4.2/4"
         ],
-        "startDay": 103,
+        "startDay": 117,
         "durationDays": 9,
         "effortHours": 8,
         "priority": "normal",
         "hypothesis": "H1",
-        "sprintStart": 8,
-        "sprintEnd": 8,
+        "sprintStart": 9,
+        "sprintEnd": 9,
         "description": "Algoritma sonuçlarının test oracle ve beklenen sonuçlarla doğrulanması Eş inceleme/çapraz çalışma görevi (G-4.2a); ana görev: G-4.2.",
         "deliverable": "Algoritma sonuçlarının test oracle ve beklenen sonuçlarla doğrulanması",
         "parallelNote": "Ana görevle iç içe yürür."
       },
       {
-        "id": "G-4.3",
+        "id": "G-4.3/1",
         "ipNo": 4,
-        "title": "Kaynak–Bağlantı–Girdi Farkındalıklı Özgün Atama & Ablasyon (H1)",
-        "description": "Uygunluk kontrolü (CPU/RAM, girdi erişimi, bağımlılık, kritik sahiplik) + normalize ağırlıklı maliyet modeli geliştirme; bağlantı, kaynak ve girdi bileşenlerini sırayla çıkarıp H1 ablasyon deneylerini yürütme.",
+        "title": "Maliyet Modeli ve Özgün Atama",
+        "description": "Uygunluk kontrolü ve normalize ağırlıklı maliyet modeliyle görev atama.",
         "ownerId": "fatmanur",
         "coOwnerIds": [],
         "status": "yapilacak",
-        "executionType": "sirali",
-        "parallelNote": "H1 hipotezinin çekirdeği; G-4.1 ve G-4.2 tamamlanınca netem üzerinde koşar.",
+        "executionType": "paralel",
+        "parallelNote": "G-4.3 görevinin 1. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
         "dependsOn": [
-          "G-4.1",
-          "G-4.2",
-          "G-3.3"
+          "G-1.3",
+          "G-1.4"
         ],
         "startDay": 84,
         "durationDays": 26,
-        "effortHours": 34,
+        "effortHours": 16,
         "priority": "kritik",
         "hypothesis": "H1",
-        "deliverable": "Özgün görev atama algoritması + H1 ve ablasyon bulguları",
+        "deliverable": "Özgün görev atama algoritması",
         "sprintStart": 7,
         "sprintEnd": 8
+      },
+      {
+        "id": "G-4.3/2",
+        "ipNo": 4,
+        "title": "Bağlantı Riski ve Girdi Erişimi Bileşeni",
+        "description": "Maliyet modelinin kopma riski ve girdi erişilebilirliği bileşenleri.",
+        "ownerId": "hilal",
+        "coOwnerIds": [],
+        "status": "yapilacak",
+        "executionType": "paralel",
+        "parallelNote": "G-4.3 görevinin 2. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
+        "dependsOn": [
+          "G-1.4"
+        ],
+        "startDay": 98,
+        "durationDays": 12,
+        "effortHours": 10,
+        "priority": "kritik",
+        "hypothesis": "H1",
+        "deliverable": "Bağlantı riski ve girdi erişimi bileşeni",
+        "sprintStart": 8,
+        "sprintEnd": 8
+      },
+      {
+        "id": "G-4.3/3",
+        "ipNo": 4,
+        "title": "Ablasyon Deneyleri (H1)",
+        "description": "Bağlantı, kaynak ve girdi bileşenlerinin sırayla çıkarıldığı H1 ablasyon deneyleri.",
+        "ownerId": "sila",
+        "coOwnerIds": [],
+        "status": "yapilacak",
+        "executionType": "paralel",
+        "parallelNote": "G-4.3 görevinin 3. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
+        "dependsOn": [
+          "G-4.1/2",
+          "G-4.2/1",
+          "G-4.3/1",
+          "G-4.3/2"
+        ],
+        "startDay": 112,
+        "durationDays": 12,
+        "effortHours": 8,
+        "priority": "kritik",
+        "hypothesis": "H1",
+        "deliverable": "H1 ve ablasyon bulguları",
+        "sprintStart": 9,
+        "sprintEnd": 9
       },
       {
         "id": "G-4.3a",
@@ -741,84 +997,130 @@
         "status": "yapilacak",
         "executionType": "paralel",
         "dependsOn": [
-          "G-4.3"
-        ],
-        "startDay": 103,
-        "durationDays": 9,
-        "effortHours": 8,
-        "priority": "normal",
-        "hypothesis": "H1",
-        "sprintStart": 8,
-        "sprintEnd": 8,
-        "description": "Ablasyon deneyleri için veri/girdi erişilebilirliği senaryolarının hazırlanması Eş inceleme/çapraz çalışma görevi (G-4.3a); ana görev: G-4.3.",
-        "deliverable": "Ablasyon deneyleri için veri/girdi erişilebilirliği senaryolarının hazırlanması",
-        "parallelNote": "Ana görevle iç içe yürür."
-      },
-      {
-        "id": "G-5.1",
-        "ipNo": 5,
-        "title": "Çevrimdışı Kök CA, Kısa Ömürlü Sertifika & Sürümlü İmzalı CRL",
-        "description": "PKI sertifika zinciri, kısa ömürlü düğüm sertifikaları, sürümlü imzalı CRL denetimi ve 0-RTT erken verinin kapatılması (iptal edilmiş kimlik eski oturum biletiyle geri giremez).",
-        "ownerId": "hilal",
-        "coOwnerIds": [],
-        "status": "yapilacak",
-        "executionType": "paralel",
-        "parallelNote": "G-4.3 devam ederken Hilal İP 5 güvenlik temelini paralel başlatır.",
-        "dependsOn": [
-          "G-2.2"
-        ],
-        "startDay": 112,
-        "durationDays": 12,
-        "effortHours": 24,
-        "priority": "kritik",
-        "hypothesis": "H3",
-        "deliverable": "Offline Root CA + CRL üretim/doğrulama araçları",
-        "sprintStart": 9,
-        "sprintEnd": 9
-      },
-      {
-        "id": "G-5.1a",
-        "ipNo": 5,
-        "title": "Sertifika/CRL kesinti ve yeniden katılım test senaryoları",
-        "ownerId": "sila",
-        "coOwnerIds": [],
-        "status": "yapilacak",
-        "executionType": "paralel",
-        "dependsOn": [
-          "G-5.1"
+          "G-4.3/1",
+          "G-4.3/2"
         ],
         "startDay": 117,
         "durationDays": 9,
         "effortHours": 8,
         "priority": "normal",
-        "hypothesis": "H3",
+        "hypothesis": "H1",
         "sprintStart": 9,
         "sprintEnd": 9,
+        "description": "Ablasyon deneyleri için veri/girdi erişilebilirliği senaryolarının hazırlanması Eş inceleme/çapraz çalışma görevi (G-4.3a); ana görev: G-4.3.",
+        "deliverable": "Ablasyon deneyleri için veri/girdi erişilebilirliği senaryolarının hazırlanması",
+        "parallelNote": "Ana görevle iç içe yürür."
+      },
+      {
+        "id": "G-5.1/1",
+        "ipNo": 5,
+        "title": "Çevrimdışı Kök CA ve Kısa Ömürlü Sertifikalar",
+        "description": "PKI sertifika zinciri ve kısa ömürlü düğüm sertifikaları.",
+        "ownerId": "sila",
+        "coOwnerIds": [],
+        "status": "yapilacak",
+        "executionType": "paralel",
+        "parallelNote": "G-5.1 görevinin 1. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
+        "dependsOn": [
+          "G-1.2"
+        ],
+        "startDay": 84,
+        "durationDays": 12,
+        "effortHours": 12,
+        "priority": "kritik",
+        "hypothesis": "H3",
+        "deliverable": "Offline Root CA ve sertifika üretim araçları",
+        "sprintStart": 7,
+        "sprintEnd": 7
+      },
+      {
+        "id": "G-5.1/2",
+        "ipNo": 5,
+        "title": "Sürümlü İmzalı CRL ve İptal Denetimi",
+        "description": "CRL üretimi, sürüm ve imza denetimi; güncel liste yoksa yeniden katılımın bekletilmesi.",
+        "ownerId": "fatmanur",
+        "coOwnerIds": [],
+        "status": "yapilacak",
+        "executionType": "paralel",
+        "parallelNote": "G-5.1 görevinin 2. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
+        "dependsOn": [
+          "G-5.1/1"
+        ],
+        "startDay": 98,
+        "durationDays": 12,
+        "effortHours": 12,
+        "priority": "kritik",
+        "hypothesis": "H3",
+        "deliverable": "CRL üretim ve doğrulama araçları",
+        "sprintStart": 8,
+        "sprintEnd": 8
+      },
+      {
+        "id": "G-5.1a",
+        "ipNo": 5,
+        "title": "Sertifika/CRL kesinti ve yeniden katılım test senaryoları",
+        "ownerId": "hilal",
+        "coOwnerIds": [],
+        "status": "yapilacak",
+        "executionType": "paralel",
+        "dependsOn": [
+          "G-5.1/1",
+          "G-5.1/2"
+        ],
+        "startDay": 103,
+        "durationDays": 9,
+        "effortHours": 8,
+        "priority": "normal",
+        "hypothesis": "H3",
+        "sprintStart": 8,
+        "sprintEnd": 8,
         "description": "Sertifika/CRL kesinti ve yeniden katılım test senaryoları Eş inceleme/çapraz çalışma görevi (G-5.1a); ana görev: G-5.1.",
         "deliverable": "Sertifika/CRL kesinti ve yeniden katılım test senaryoları",
         "parallelNote": "Ana görevle iç içe yürür."
       },
       {
-        "id": "G-5.2",
+        "id": "G-5.2/1",
         "ipNo": 5,
-        "title": "Klasik, Hibrit (X25519+ML-KEM) & Yalnız PQC (ML-KEM+ML-DSA) Katmanı (H3)",
-        "description": "Middleware güvenli iletişim katmanında 3 kripto profili ve tam el sıkışma vs oturum sürdürme mekanizmasının entegrasyonu (TLS desteği yoksa bileşen bazlı maliyet ölçümü B-planı).",
+        "title": "Klasik, Hibrit ve PQC Profilleri",
+        "description": "X25519+ECDSA, X25519+ML-KEM ve ML-KEM+ML-DSA profilleri; TLS desteği yoksa bileşen bazlı ölçüm B-planı.",
         "ownerId": "hilal",
         "coOwnerIds": [],
         "status": "yapilacak",
-        "executionType": "sirali",
-        "parallelNote": "G-5.1 PKI altyapısı hazır olunca bağlanır.",
+        "executionType": "paralel",
+        "parallelNote": "G-5.2 görevinin 1. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
         "dependsOn": [
-          "G-5.1"
+          "G-5.1/1"
         ],
-        "startDay": 112,
+        "startDay": 98,
         "durationDays": 26,
-        "effortHours": 30,
+        "effortHours": 20,
         "priority": "kritik",
         "hypothesis": "H3",
-        "deliverable": "Modüler PQC/TLS güvenlik katmanı + oturum sürdürme testi",
+        "deliverable": "Üç profilli güvenli iletişim katmanı",
+        "sprintStart": 8,
+        "sprintEnd": 9
+      },
+      {
+        "id": "G-5.2/2",
+        "ipNo": 5,
+        "title": "Güvenli Oturum Sürdürme",
+        "description": "Oturum sürdürme, 0-RTT erken verinin kapatılması ve iptal edilmiş kimliğin eski biletle girişinin engellenmesi.",
+        "ownerId": "sila",
+        "coOwnerIds": [],
+        "status": "yapilacak",
+        "executionType": "paralel",
+        "parallelNote": "G-5.2 görevinin 2. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
+        "dependsOn": [
+          "G-5.1/2"
+        ],
+        "startDay": 112,
+        "durationDays": 12,
+        "effortHours": 10,
+        "priority": "kritik",
+        "hypothesis": "H3",
+        "deliverable": "Oturum sürdürme modülü ve testleri",
         "sprintStart": 9,
-        "sprintEnd": 10
+        "sprintEnd": 9
       },
       {
         "id": "G-5.2a",
@@ -829,41 +1131,85 @@
         "status": "yapilacak",
         "executionType": "paralel",
         "dependsOn": [
-          "G-5.2"
+          "G-5.2/1",
+          "G-5.2/2"
         ],
-        "startDay": 131,
+        "startDay": 117,
         "durationDays": 9,
         "effortHours": 8,
         "priority": "normal",
         "hypothesis": "H3",
-        "sprintStart": 10,
-        "sprintEnd": 10,
+        "sprintStart": 9,
+        "sprintEnd": 9,
         "description": "PQC yapılandırmalarının CPU/RAM/süre ölçüm koşucusu Eş inceleme/çapraz çalışma görevi (G-5.2a); ana görev: G-5.2.",
         "deliverable": "PQC yapılandırmalarının CPU/RAM/süre ölçüm koşucusu",
         "parallelNote": "Ana görevle iç içe yürür."
       },
       {
-        "id": "G-5.3",
+        "id": "G-5.3/1",
         "ipNo": 5,
-        "title": "ARM Tek Kartlı Bilgisayar & 3× ESP32-C6 Ağ Geçidi Köprüsü",
-        "description": "Bütçeden alınan 1 ARM Linux SBC (koordinasyon düğümü) ve 3 ESP32-C6 (sensör düğümleri) kurulumu; korumalı ağ geçidi bağlantısı ve ESP32 üzerinde doğrudan PQC bellek sınırı ikincil fizibilite ölçümü.",
+        "title": "ARM SBC ve Ağ Geçidi Kurulumu",
+        "description": "Tek kartlı bilgisayarın koordinasyon düğümü olarak kurulumu ve ESP32 için korumalı ağ geçidi. Protokol hazırlığı cihaz gelmeden başlar.",
         "ownerId": "sila",
         "coOwnerIds": [],
         "status": "yapilacak",
         "executionType": "paralel",
-        "parallelNote": "G-5.2 ile paralel yürür; donanım gecikirse üniversite lab ödünç cihaz B-planı devreye alınır.",
+        "parallelNote": "G-5.3 görevinin 1. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
         "dependsOn": [
-          "G-2.3",
-          "G-5.1"
+          "G-1.4"
         ],
-        "startDay": 126,
-        "durationDays": 26,
-        "effortHours": 28,
+        "startDay": 98,
+        "durationDays": 40,
+        "effortHours": 12,
         "priority": "yuksek",
         "hypothesis": "H3",
-        "deliverable": "Fiziksel SBC + ESP32-C6 ağ geçidi prototipi ve bellek sınırı kaydı",
+        "deliverable": "SBC ağ geçidi prototipi",
+        "sprintStart": 8,
+        "sprintEnd": 10
+      },
+      {
+        "id": "G-5.3/2",
+        "ipNo": 5,
+        "title": "ESP32-C6 Yazılımı",
+        "description": "Üç ESP32-C6 kartının sensör düğümü yazılımı ve ağ geçidine korumalı bağlantısı; bellek sınırı kaydı.",
+        "ownerId": "hilal",
+        "coOwnerIds": [],
+        "status": "yapilacak",
+        "executionType": "paralel",
+        "parallelNote": "G-5.3 görevinin 2. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
+        "dependsOn": [
+          "G-1.4"
+        ],
+        "startDay": 126,
+        "durationDays": 12,
+        "effortHours": 8,
+        "priority": "yuksek",
+        "hypothesis": "H3",
+        "deliverable": "ESP32-C6 sensör yazılımı ve bellek sınırı kaydı",
         "sprintStart": 10,
-        "sprintEnd": 11
+        "sprintEnd": 10
+      },
+      {
+        "id": "G-5.3/3",
+        "ipNo": 5,
+        "title": "Güç ve Kaynak Ölçüm Düzeneği",
+        "description": "USB güç ölçer, CPU/RAM ve süre kaydı için fiziksel ölçüm düzeneği.",
+        "ownerId": "fatmanur",
+        "coOwnerIds": [],
+        "status": "yapilacak",
+        "executionType": "paralel",
+        "parallelNote": "G-5.3 görevinin 3. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
+        "dependsOn": [
+          "G-1.4"
+        ],
+        "startDay": 126,
+        "durationDays": 12,
+        "effortHours": 8,
+        "priority": "yuksek",
+        "hypothesis": "H3",
+        "deliverable": "Fiziksel ölçüm düzeneği ve kayıt formatı",
+        "sprintStart": 10,
+        "sprintEnd": 10
       },
       {
         "id": "G-5.3a",
@@ -874,52 +1220,77 @@
         "status": "yapilacak",
         "executionType": "paralel",
         "dependsOn": [
-          "G-5.3"
+          "G-5.3/1",
+          "G-5.3/3"
         ],
-        "startDay": 145,
+        "startDay": 131,
         "durationDays": 9,
         "effortHours": 8,
         "priority": "normal",
         "hypothesis": "H3",
-        "sprintStart": 11,
-        "sprintEnd": 11,
+        "sprintStart": 10,
+        "sprintEnd": 10,
         "description": "Fiziksel cihaz güvenlik yapılandırması ve bağlantı kabul testleri Eş inceleme/çapraz çalışma görevi (G-5.3a); ana görev: G-5.3.",
         "deliverable": "Fiziksel cihaz güvenlik yapılandırması ve bağlantı kabul testleri",
         "parallelNote": "Ana görevle iç içe yürür."
       },
       {
-        "id": "G-5.4",
+        "id": "G-5.4/1",
         "ipNo": 5,
-        "title": "Klasik / Hibrit / PQC Süre, Bayt, CPU/RAM & H3 Maliyet Raporu",
-        "description": "Aynı bağlantı izinde tam el sıkışma vs oturum sürdürme geçiş süresi farkının (H3) ve klasik/hibrit/PQC kaynak maliyetlerinin ölçülüp raporlanması.",
+        "title": "PQC Maliyet Ölçümü",
+        "description": "Klasik, hibrit ve PQC profillerinin süre, bayt, CPU ve RAM maliyetleri.",
         "ownerId": "fatmanur",
         "coOwnerIds": [],
         "status": "yapilacak",
-        "executionType": "sirali",
-        "parallelNote": "İP 5’in nicel ölçüm çıktısı (%15 İP 5).",
+        "executionType": "paralel",
+        "parallelNote": "G-5.4 görevinin 1. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
         "dependsOn": [
-          "G-5.2",
-          "G-4.1"
+          "G-4.1/2",
+          "G-5.2/1"
         ],
         "startDay": 126,
-        "durationDays": 26,
-        "effortHours": 20,
+        "durationDays": 12,
+        "effortHours": 10,
         "priority": "yuksek",
         "hypothesis": "H3",
-        "deliverable": "Klasik/Hibrit/PQC ve H3 oturum sürdürme maliyet raporu",
+        "deliverable": "Klasik/hibrit/PQC maliyet raporu",
         "sprintStart": 10,
+        "sprintEnd": 10
+      },
+      {
+        "id": "G-5.4/2",
+        "ipNo": 5,
+        "title": "H3 Yeniden Bağlantı Ölçümü",
+        "description": "Aynı bağlantı izinde tam el sıkışma ile oturum sürdürme arasındaki geçiş süresi farkı.",
+        "ownerId": "hilal",
+        "coOwnerIds": [],
+        "status": "yapilacak",
+        "executionType": "paralel",
+        "parallelNote": "G-5.4 görevinin 2. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
+        "dependsOn": [
+          "G-5.2/1",
+          "G-5.2/2"
+        ],
+        "startDay": 140,
+        "durationDays": 12,
+        "effortHours": 10,
+        "priority": "yuksek",
+        "hypothesis": "H3",
+        "deliverable": "H3 ölçüm raporu",
+        "sprintStart": 11,
         "sprintEnd": 11
       },
       {
         "id": "G-5.4a",
         "ipNo": 5,
         "title": "Ölçüm verilerinin istatistiksel tutarlılık ve tekrar kontrolü",
-        "ownerId": "hilal",
+        "ownerId": "sila",
         "coOwnerIds": [],
         "status": "yapilacak",
         "executionType": "paralel",
         "dependsOn": [
-          "G-5.4"
+          "G-5.4/1",
+          "G-5.4/2"
         ],
         "startDay": 145,
         "durationDays": 9,
@@ -933,28 +1304,85 @@
         "parallelNote": "Ana görevle iç içe yürür."
       },
       {
-        "id": "G-6.1",
+        "id": "G-6.1/1",
         "ipNo": 6,
-        "title": "Tümleşik Middleware Bütünleştirme & Ana Hata/Saldırı Senaryoları",
-        "description": "Görev atama + δ-CRDT + quorum/fencing + PQC katmanlarını tek sistemde birleştirme; işçi kopması, koordinatör kaybı, split-brain, düğüm çökmesi, eski token, bayat CRL ve replay saldırısı testleri.",
+        "title": "Birleştirme: Ağ, Quorum ve Oturum",
+        "description": "Quorum/fencing, netem ortamı ve oturum sürdürmenin tek sistemde birleştirilmesi; bölünme ve eski token testleri.",
+        "ownerId": "sila",
+        "coOwnerIds": [],
+        "status": "yapilacak",
+        "executionType": "sirali",
+        "parallelNote": "G-6.1 görevinin 1. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
+        "dependsOn": [
+          "G-2.3/1",
+          "G-2.3/2",
+          "G-3.3/2",
+          "G-4.3/1",
+          "G-5.2/1",
+          "G-5.2/2"
+        ],
+        "startDay": 140,
+        "durationDays": 12,
+        "effortHours": 10,
+        "priority": "kritik",
+        "hypothesis": "Genel",
+        "deliverable": "Bütünleşik prototipin ağ ve sahiplik kısmı",
+        "sprintStart": 11,
+        "sprintEnd": 11
+      },
+      {
+        "id": "G-6.1/2",
+        "ipNo": 6,
+        "title": "Birleştirme: Güvenlik ve Aktarım",
+        "description": "PQC katmanı, olay günlüğü, blok deposu ve aktarım politikasının birleştirilmesi; bayat CRL ve replay testleri.",
         "ownerId": "hilal",
         "coOwnerIds": [],
         "status": "yapilacak",
         "executionType": "sirali",
-        "parallelNote": "Tüm çekirdek modüllerin birleştiği ana entegrasyon kapısı.",
+        "parallelNote": "G-6.1 görevinin 2. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
         "dependsOn": [
-          "G-2.3",
-          "G-4.3",
-          "G-5.2"
+          "G-2.3/1",
+          "G-2.3/2",
+          "G-3.3/2",
+          "G-4.3/1",
+          "G-5.2/1",
+          "G-5.2/2"
         ],
         "startDay": 140,
-        "durationDays": 26,
-        "effortHours": 30,
+        "durationDays": 12,
+        "effortHours": 10,
         "priority": "kritik",
         "hypothesis": "Genel",
-        "deliverable": "Bütünleşik middleware prototipi + güvenlik/dayanıklılık test kayıtları",
+        "deliverable": "Bütünleşik prototipin güvenlik ve aktarım kısmı",
         "sprintStart": 11,
-        "sprintEnd": 12
+        "sprintEnd": 11
+      },
+      {
+        "id": "G-6.1/3",
+        "ipNo": 6,
+        "title": "Birleştirme: Atama ve CRDT",
+        "description": "Görev atama ve δ-CRDT katmanlarının birleştirilmesi; işçi kopması ve düğüm çökmesi testleri.",
+        "ownerId": "fatmanur",
+        "coOwnerIds": [],
+        "status": "yapilacak",
+        "executionType": "sirali",
+        "parallelNote": "G-6.1 görevinin 3. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
+        "dependsOn": [
+          "G-2.3/1",
+          "G-2.3/2",
+          "G-3.3/2",
+          "G-4.3/1",
+          "G-5.2/1",
+          "G-5.2/2"
+        ],
+        "startDay": 140,
+        "durationDays": 12,
+        "effortHours": 10,
+        "priority": "kritik",
+        "hypothesis": "Genel",
+        "deliverable": "Bütünleşik prototipin atama ve durum kısmı",
+        "sprintStart": 11,
+        "sprintEnd": 11
       },
       {
         "id": "G-6.1a",
@@ -965,7 +1393,8 @@
         "status": "yapilacak",
         "executionType": "paralel",
         "dependsOn": [
-          "G-6.1"
+          "G-6.1/2",
+          "G-6.1/3"
         ],
         "startDay": 159,
         "durationDays": 9,
@@ -982,12 +1411,13 @@
         "id": "G-6.1b",
         "ipNo": 6,
         "title": "Allocation ve görev tamamlama uçtan uca doğrulaması",
-        "ownerId": "fatmanur",
+        "ownerId": "hilal",
         "coOwnerIds": [],
         "status": "yapilacak",
         "executionType": "paralel",
         "dependsOn": [
-          "G-6.1"
+          "G-6.1/1",
+          "G-6.1/3"
         ],
         "startDay": 159,
         "durationDays": 9,
@@ -1001,26 +1431,51 @@
         "parallelNote": "Ana görevle iç içe yürür."
       },
       {
-        "id": "G-6.2",
+        "id": "G-6.2/1",
         "ipNo": 6,
-        "title": "30 Bağımsız Tekrarlı Deney Koşucusu & İstatistiksel Analiz (H1/H2/H3)",
-        "description": "Pilot deneyle seçilen koşullarda 30 bağımsız tekrar; eşleştirilmiş istatistiksel testler, etki büyüklüğü, %95 güven aralığı hesaplaması ve nihai karşılaştırma tabloları/grafikleri.",
+        "title": "30 Tekrarlı Deney Koşucusu",
+        "description": "Seçilen koşullarda 30 bağımsız, eşleştirilmiş tekrar.",
         "ownerId": "fatmanur",
         "coOwnerIds": [],
         "status": "yapilacak",
         "executionType": "paralel",
-        "parallelNote": "G-6.3 fiziksel doğrulama ve G-7.1 HDC deneyleriyle paralel yürür.",
+        "parallelNote": "G-6.2 görevinin 1. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
         "dependsOn": [
-          "G-6.1",
-          "G-5.4"
+          "G-6.1/1",
+          "G-6.1/2",
+          "G-6.1/3"
         ],
-        "startDay": 140,
-        "durationDays": 54,
-        "effortHours": 26,
+        "startDay": 154,
+        "durationDays": 26,
+        "effortHours": 14,
         "priority": "kritik",
         "hypothesis": "Genel",
-        "deliverable": "30 tekrar veri seti + %95 GA istatistiksel sonuç tabloları",
-        "sprintStart": 11,
+        "deliverable": "30 tekrar veri seti",
+        "sprintStart": 12,
+        "sprintEnd": 13
+      },
+      {
+        "id": "G-6.2/2",
+        "ipNo": 6,
+        "title": "İstatistiksel Analiz (H1/H2/H3)",
+        "description": "Eşleştirilmiş testler, etki büyüklüğü ve %95 güven aralığı. G-6.2/1 veri ürettikçe ilerler.",
+        "ownerId": "sila",
+        "coOwnerIds": [],
+        "status": "yapilacak",
+        "executionType": "paralel",
+        "parallelNote": "G-6.2 görevinin 2. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
+        "dependsOn": [
+          "G-6.1/1",
+          "G-6.1/2",
+          "G-6.1/3"
+        ],
+        "startDay": 168,
+        "durationDays": 26,
+        "effortHours": 12,
+        "priority": "kritik",
+        "hypothesis": "Genel",
+        "deliverable": "İstatistiksel sonuç tabloları ve grafikler",
+        "sprintStart": 13,
         "sprintEnd": 14
       },
       {
@@ -1032,15 +1487,15 @@
         "status": "yapilacak",
         "executionType": "paralel",
         "dependsOn": [
-          "G-6.2"
+          "G-6.2/1"
         ],
-        "startDay": 187,
+        "startDay": 173,
         "durationDays": 9,
         "effortHours": 8,
         "priority": "normal",
         "hypothesis": "Genel",
-        "sprintStart": 14,
-        "sprintEnd": 14,
+        "sprintStart": 13,
+        "sprintEnd": 13,
         "description": "Deney veri seti ve tekrar konfigürasyonlarının sürüm/doğruluk kontrolü Eş inceleme/çapraz çalışma görevi (G-6.2a); ana görev: G-6.2.",
         "deliverable": "Deney veri seti ve tekrar konfigürasyonlarının sürüm/doğruluk kontrolü",
         "parallelNote": "Ana görevle iç içe yürür."
@@ -1054,7 +1509,8 @@
         "status": "yapilacak",
         "executionType": "paralel",
         "dependsOn": [
-          "G-6.2"
+          "G-6.2/1",
+          "G-6.2/2"
         ],
         "startDay": 187,
         "durationDays": 9,
@@ -1068,26 +1524,84 @@
         "parallelNote": "Ana görevle iç içe yürür."
       },
       {
-        "id": "G-6.3",
+        "id": "G-6.3/1",
         "ipNo": 6,
-        "title": "Fiziksel Prototip Doğrulaması (1 SBC + 3 ESP32-C6) & Canlı Demo",
-        "description": "Afet arama-kurtarma / depo lojistiği senaryosunun fiziksel 4 düğümlü test düzeneğinde (ve USB güç ölçerle enerji takibiyle) doğrulanması ve canlı demo kaydı.",
+        "title": "Fiziksel Deney: Kopma, Yeniden Katılım ve Eşitleme",
+        "description": "Fiziksel düzenekte bağlantı kesilmesi, yeniden katılım ve veri eşitleme.",
         "ownerId": "sila",
         "coOwnerIds": [],
         "status": "yapilacak",
-        "executionType": "paralel",
-        "parallelNote": "G-6.2 ile eşzamanlı yürütülür.",
+        "executionType": "sirali",
+        "parallelNote": "G-6.3 görevinin 1. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
         "dependsOn": [
-          "G-5.3",
-          "G-6.1"
+          "G-5.3/1",
+          "G-5.3/2",
+          "G-5.3/3",
+          "G-6.1/1",
+          "G-6.1/2",
+          "G-6.1/3"
         ],
-        "startDay": 168,
-        "durationDays": 12,
-        "effortHours": 24,
+        "startDay": 154,
+        "durationDays": 26,
+        "effortHours": 8,
         "priority": "kritik",
         "hypothesis": "Genel",
-        "deliverable": "Fiziksel doğrulama logları, enerji ölçümü ve demo videosu (%20 İP 6)",
-        "sprintStart": 13,
+        "deliverable": "Fiziksel eşitleme kayıtları ve demo",
+        "sprintStart": 12,
+        "sprintEnd": 13
+      },
+      {
+        "id": "G-6.3/2",
+        "ipNo": 6,
+        "title": "Fiziksel Deney: Güvenli Yeniden Bağlantı",
+        "description": "Fiziksel düzenekte oturum sürdürme, tam el sıkışma ve secure update denemesi.",
+        "ownerId": "hilal",
+        "coOwnerIds": [],
+        "status": "yapilacak",
+        "executionType": "sirali",
+        "parallelNote": "G-6.3 görevinin 2. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
+        "dependsOn": [
+          "G-5.3/1",
+          "G-5.3/2",
+          "G-5.3/3",
+          "G-6.1/1",
+          "G-6.1/2",
+          "G-6.1/3"
+        ],
+        "startDay": 154,
+        "durationDays": 26,
+        "effortHours": 8,
+        "priority": "kritik",
+        "hypothesis": "Genel",
+        "deliverable": "Fiziksel güvenlik kayıtları",
+        "sprintStart": 12,
+        "sprintEnd": 13
+      },
+      {
+        "id": "G-6.3/3",
+        "ipNo": 6,
+        "title": "Fiziksel Deney: Görev Atama ve Enerji",
+        "description": "Fiziksel düzenekte görev atama, kaynak ve USB güç ölçerle enerji ölçümü.",
+        "ownerId": "fatmanur",
+        "coOwnerIds": [],
+        "status": "yapilacak",
+        "executionType": "sirali",
+        "parallelNote": "G-6.3 görevinin 3. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
+        "dependsOn": [
+          "G-5.3/1",
+          "G-5.3/2",
+          "G-5.3/3",
+          "G-6.1/1",
+          "G-6.1/2",
+          "G-6.1/3"
+        ],
+        "startDay": 154,
+        "durationDays": 26,
+        "effortHours": 8,
+        "priority": "kritik",
+        "hypothesis": "Genel",
+        "deliverable": "Fiziksel atama ve enerji kayıtları",
+        "sprintStart": 12,
         "sprintEnd": 13
       },
       {
@@ -1099,7 +1613,8 @@
         "status": "yapilacak",
         "executionType": "paralel",
         "dependsOn": [
-          "G-6.3"
+          "G-6.3/1",
+          "G-6.3/3"
         ],
         "startDay": 173,
         "durationDays": 9,
@@ -1121,7 +1636,8 @@
         "status": "yapilacak",
         "executionType": "paralel",
         "dependsOn": [
-          "G-6.3"
+          "G-6.3/1",
+          "G-6.3/2"
         ],
         "startDay": 173,
         "durationDays": 9,
@@ -1145,36 +1661,35 @@
         "executionType": "paralel",
         "parallelNote": "İsteğe bağlı/deneysel (%5); ana hipotezler gecikirse dar senaryo kümesine çekilir.",
         "dependsOn": [
-          "G-4.1",
-          "G-4.3"
+          "G-4.1/1"
         ],
-        "startDay": 168,
+        "startDay": 182,
         "durationDays": 12,
         "effortHours": 18,
         "priority": "normal",
         "hypothesis": "H1",
         "deliverable": "HDC vs Eşik/EWMA/Karar Ağacı F1 ve maliyet karşılaştırması",
-        "sprintStart": 13,
-        "sprintEnd": 13
+        "sprintStart": 14,
+        "sprintEnd": 14
       },
       {
         "id": "G-7.1a",
         "ipNo": 7,
         "title": "HDC veri bölme, test izleri ve model değerlendirme veri kontrolü",
-        "ownerId": "sila",
+        "ownerId": "hilal",
         "coOwnerIds": [],
         "status": "yapilacak",
         "executionType": "paralel",
         "dependsOn": [
           "G-7.1"
         ],
-        "startDay": 173,
+        "startDay": 187,
         "durationDays": 9,
         "effortHours": 8,
         "priority": "normal",
         "hypothesis": "H1",
-        "sprintStart": 13,
-        "sprintEnd": 13,
+        "sprintStart": 14,
+        "sprintEnd": 14,
         "description": "HDC veri bölme, test izleri ve model değerlendirme veri kontrolü Eş inceleme/çapraz çalışma görevi (G-7.1a); ana görev: G-7.1.",
         "deliverable": "HDC veri bölme, test izleri ve model değerlendirme veri kontrolü",
         "parallelNote": "Ana görevle iç içe yürür."
@@ -1190,16 +1705,16 @@
         "executionType": "paralel",
         "parallelNote": "G-6.2/G-6.3 ile paralel veya zaman daralırsa öncelik sonrası.",
         "dependsOn": [
-          "G-6.1"
+          "G-4.3/1"
         ],
         "startDay": 168,
-        "durationDays": 12,
+        "durationDays": 26,
         "effortHours": 16,
         "priority": "normal",
         "hypothesis": "Genel",
         "deliverable": "20–50 düğüm ölçeklenebilirlik analiz grafikleri",
         "sprintStart": 13,
-        "sprintEnd": 13
+        "sprintEnd": 14
       },
       {
         "id": "G-7.2a",
@@ -1212,38 +1727,89 @@
         "dependsOn": [
           "G-7.2"
         ],
-        "startDay": 173,
+        "startDay": 198,
         "durationDays": 9,
         "effortHours": 8,
         "priority": "normal",
         "hypothesis": "Genel",
-        "sprintStart": 13,
-        "sprintEnd": 13,
+        "sprintStart": 14,
+        "sprintEnd": 14,
         "description": "Ölçek simülasyonu workload ve sonuç doğrulama Eş inceleme/çapraz çalışma görevi (G-7.2a); ana görev: G-7.2.",
         "deliverable": "Ölçek simülasyonu workload ve sonuç doğrulama",
         "parallelNote": "Ana görevle iç içe yürür."
       },
       {
-        "id": "G-7.3",
+        "id": "G-7.3/1",
         "ipNo": 7,
-        "title": "Açık Kaynak Yayın Paketi, TÜBİTAK 2209-A Sonuç Raporu & Bildiri Taslağı",
-        "description": "Tüm middleware prototipinin, Docker/tc/netem kesinti senaryolarının ve tekrarlanabilir izlerin açık kaynak paketlenmesi; TÜBİTAK 2209-A sonuç raporu ve akademik bildiri taslağı.",
+        "title": "Sonuç Raporu: Altyapı, Sahiplik ve İstatistik",
+        "description": "TÜBİTAK sonuç raporu ve bildirinin altyapı, görev sahipliği ve istatistik bölümleri.",
+        "ownerId": "sila",
+        "coOwnerIds": [],
+        "status": "yapilacak",
+        "executionType": "sirali",
+        "parallelNote": "G-7.3 görevinin 1. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
+        "dependsOn": [
+          "G-6.2/2",
+          "G-6.3/1",
+          "G-6.3/2",
+          "G-6.3/3"
+        ],
+        "startDay": 196,
+        "durationDays": 12,
+        "effortHours": 5,
+        "priority": "kritik",
+        "hypothesis": "Genel",
+        "deliverable": "Rapor bölümleri",
+        "sprintStart": 14,
+        "sprintEnd": 14
+      },
+      {
+        "id": "G-7.3/2",
+        "ipNo": 7,
+        "title": "Sonuç Raporu: Güvenlik, Senkronizasyon ve Birleştirme",
+        "description": "Raporun güvenlik ve senkronizasyon bölümleri; bölümlerin birleştirilmesi ve bildiri taslağı.",
         "ownerId": "hilal",
         "coOwnerIds": [],
         "status": "yapilacak",
         "executionType": "sirali",
-        "parallelNote": "Proje kapanışı (Gün 210 / 7. Ay sonu).",
+        "parallelNote": "G-7.3 görevinin 2. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
         "dependsOn": [
-          "G-6.2",
-          "G-6.3",
-          "G-7.1"
+          "G-6.2/2",
+          "G-6.3/1",
+          "G-6.3/2",
+          "G-6.3/3"
         ],
-        "startDay": 182,
+        "startDay": 196,
         "durationDays": 12,
-        "effortHours": 20,
+        "effortHours": 9,
         "priority": "kritik",
         "hypothesis": "Genel",
-        "deliverable": "Açık kaynak depo + TÜBİTAK 2209-A Sonuç Raporu + Bildiri taslağı",
+        "deliverable": "Birleştirilmiş sonuç raporu ve bildiri taslağı",
+        "sprintStart": 14,
+        "sprintEnd": 14
+      },
+      {
+        "id": "G-7.3/3",
+        "ipNo": 7,
+        "title": "Sonuç Raporu: Görev Atama ve Deneyler",
+        "description": "Raporun görev atama, deney ve HDC bölümleri.",
+        "ownerId": "fatmanur",
+        "coOwnerIds": [],
+        "status": "yapilacak",
+        "executionType": "sirali",
+        "parallelNote": "G-7.3 görevinin 3. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
+        "dependsOn": [
+          "G-6.2/2",
+          "G-6.3/1",
+          "G-6.3/2",
+          "G-6.3/3"
+        ],
+        "startDay": 196,
+        "durationDays": 12,
+        "effortHours": 6,
+        "priority": "kritik",
+        "hypothesis": "Genel",
+        "deliverable": "Rapor bölümleri",
         "sprintStart": 14,
         "sprintEnd": 14
       },
@@ -1256,9 +1822,10 @@
         "status": "yapilacak",
         "executionType": "paralel",
         "dependsOn": [
-          "G-7.3"
+          "G-7.3/1",
+          "G-7.3/2"
         ],
-        "startDay": 187,
+        "startDay": 198,
         "durationDays": 9,
         "effortHours": 8,
         "priority": "normal",
@@ -1278,9 +1845,10 @@
         "status": "yapilacak",
         "executionType": "paralel",
         "dependsOn": [
-          "G-7.3"
+          "G-7.3/2",
+          "G-7.3/3"
         ],
-        "startDay": 187,
+        "startDay": 198,
         "durationDays": 9,
         "effortHours": 8,
         "priority": "normal",
@@ -1325,13 +1893,13 @@
         "dependsOn": [
           "G-1.5"
         ],
-        "startDay": 19,
+        "startDay": 47,
         "durationDays": 9,
         "effortHours": 8,
         "priority": "normal",
         "hypothesis": "Genel",
-        "sprintStart": 2,
-        "sprintEnd": 2,
+        "sprintStart": 4,
+        "sprintEnd": 4,
         "description": "Algoritma girdileri ve sentetik ground-truth sonuçlarının doğrulanması Eş inceleme/çapraz çalışma görevi (G-1.5a); ana görev: G-1.5.",
         "deliverable": "Algoritma girdileri ve sentetik ground-truth sonuçlarının doğrulanması",
         "parallelNote": "Ana görevle iç içe yürür."
@@ -1347,13 +1915,13 @@
         "dependsOn": [
           "G-1.5"
         ],
-        "startDay": 19,
+        "startDay": 61,
         "durationDays": 9,
         "effortHours": 8,
         "priority": "normal",
         "hypothesis": "Genel",
-        "sprintStart": 2,
-        "sprintEnd": 2,
+        "sprintStart": 5,
+        "sprintEnd": 5,
         "description": "Domain model ve task state veri kurallarının kabul testleri Eş inceleme/çapraz çalışma görevi (G-1.5b); ana görev: G-1.5.",
         "deliverable": "Domain model ve task state veri kurallarının kabul testleri",
         "parallelNote": "Ana görevle iç içe yürür."
@@ -1367,16 +1935,15 @@
         "status": "yapilacak",
         "executionType": "paralel",
         "dependsOn": [
-          "G-1.2",
-          "G-5.1"
+          "G-1.2"
         ],
-        "startDay": 112,
+        "startDay": 84,
         "durationDays": 12,
         "effortHours": 16,
         "priority": "normal",
         "hypothesis": "Genel",
-        "sprintStart": 9,
-        "sprintEnd": 9,
+        "sprintStart": 7,
+        "sprintEnd": 7,
         "description": "Secure Update güvenlik tasarımı: imzalı manifest/paket, yayıncı anahtarı, sürüm ve yetki doğrulama",
         "deliverable": "Secure Update güvenlik tasarımı: imzalı manifest/paket, yayıncı anahtarı, sürüm ve yetki doğrulama",
         "parallelNote": "Sprint planına göre paralel yürür."
@@ -1392,13 +1959,13 @@
         "dependsOn": [
           "G-5.5"
         ],
-        "startDay": 117,
+        "startDay": 103,
         "durationDays": 9,
         "effortHours": 8,
         "priority": "normal",
         "hypothesis": "Genel",
-        "sprintStart": 9,
-        "sprintEnd": 9,
+        "sprintStart": 8,
+        "sprintEnd": 8,
         "description": "Update manifest/paket alanları ve veri aktarım sözleşmesi Eş inceleme/çapraz çalışma görevi (G-5.5a); ana görev: G-5.5.",
         "deliverable": "Update manifest/paket alanları ve veri aktarım sözleşmesi",
         "parallelNote": "Ana görevle iç içe yürür."
@@ -1414,13 +1981,13 @@
         "dependsOn": [
           "G-5.5"
         ],
-        "startDay": 117,
+        "startDay": 103,
         "durationDays": 9,
         "effortHours": 8,
         "priority": "normal",
         "hypothesis": "Genel",
-        "sprintStart": 9,
-        "sprintEnd": 9,
+        "sprintStart": 8,
+        "sprintEnd": 8,
         "description": "Update kaynak gereksinimleri ve dağıtım maliyet ölçütleri Eş inceleme/çapraz çalışma görevi (G-5.5b); ana görev: G-5.5.",
         "deliverable": "Update kaynak gereksinimleri ve dağıtım maliyet ölçütleri",
         "parallelNote": "Ana görevle iç içe yürür."
@@ -1429,22 +1996,22 @@
         "id": "G-5.6",
         "ipNo": 5,
         "title": "Secure Update dağıtımı: kesintili indirme/devam, parça hash doğrulama ve staging",
-        "ownerId": "sila",
+        "ownerId": "fatmanur",
         "coOwnerIds": [],
         "status": "yapilacak",
         "executionType": "paralel",
         "dependsOn": [
-          "G-3.2",
-          "G-4.1",
+          "G-3.2/1",
+          "G-3.2/2",
           "G-5.5"
         ],
-        "startDay": 126,
+        "startDay": 112,
         "durationDays": 26,
         "effortHours": 24,
         "priority": "normal",
         "hypothesis": "Genel",
-        "sprintStart": 10,
-        "sprintEnd": 11,
+        "sprintStart": 9,
+        "sprintEnd": 10,
         "description": "Secure Update dağıtımı: kesintili indirme/devam, parça hash doğrulama ve staging",
         "deliverable": "Secure Update dağıtımı: kesintili indirme/devam, parça hash doğrulama ve staging",
         "parallelNote": "Sprint planına göre paralel yürür."
@@ -1453,20 +2020,20 @@
         "id": "G-5.6a",
         "ipNo": 5,
         "title": "Kaynak farkındalıklı update zamanlama algoritması",
-        "ownerId": "fatmanur",
+        "ownerId": "sila",
         "coOwnerIds": [],
         "status": "yapilacak",
         "executionType": "paralel",
         "dependsOn": [
           "G-5.6"
         ],
-        "startDay": 145,
+        "startDay": 131,
         "durationDays": 9,
         "effortHours": 8,
         "priority": "normal",
         "hypothesis": "Genel",
-        "sprintStart": 11,
-        "sprintEnd": 11,
+        "sprintStart": 10,
+        "sprintEnd": 10,
         "description": "Kaynak farkındalıklı update zamanlama algoritması Eş inceleme/çapraz çalışma görevi (G-5.6a); ana görev: G-5.6.",
         "deliverable": "Kaynak farkındalıklı update zamanlama algoritması",
         "parallelNote": "Ana görevle iç içe yürür."
@@ -1494,29 +2061,48 @@
         "parallelNote": "Ana görevle iç içe yürür."
       },
       {
-        "id": "G-6.4",
+        "id": "G-6.4/1",
         "ipNo": 6,
-        "title": "Secure Update kurulum doğrulaması: atomik etkinleştirme/A-B uygunluğu, sağlık kontrolü, rollback ve anti-rollback",
+        "title": "Secure Update: A/B Kurulum ve Sağlık Kontrolü",
+        "description": "Atomik etkinleştirme, A/B uygunluğu ve kurulum sonrası sağlık kontrolü.",
         "ownerId": "hilal",
         "coOwnerIds": [],
         "status": "yapilacak",
         "executionType": "paralel",
+        "parallelNote": "G-6.4 görevinin 1. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
         "dependsOn": [
-          "G-5.3",
-          "G-5.5",
-          "G-5.6",
-          "G-6.1"
+          "G-5.5"
         ],
-        "startDay": 140,
+        "startDay": 112,
         "durationDays": 26,
-        "effortHours": 24,
+        "effortHours": 12,
         "priority": "kritik",
         "hypothesis": "Genel",
-        "sprintStart": 11,
-        "sprintEnd": 12,
-        "description": "Secure Update kurulum doğrulaması: atomik etkinleştirme/A-B uygunluğu, sağlık kontrolü, rollback ve anti-rollback",
-        "deliverable": "Secure Update kurulum doğrulaması: atomik etkinleştirme/A-B uygunluğu, sağlık kontrolü, rollback ve anti-rollback",
-        "parallelNote": "Sprint planına göre paralel yürür."
+        "deliverable": "A/B kurulum ve sağlık kontrolü modülü",
+        "sprintStart": 9,
+        "sprintEnd": 10
+      },
+      {
+        "id": "G-6.4/2",
+        "ipNo": 6,
+        "title": "Secure Update: Rollback ve Anti-Rollback",
+        "description": "Başarısız kurulumda önceki sürüme dönüş ve eski sürüme düşürme saldırısının reddi.",
+        "ownerId": "sila",
+        "coOwnerIds": [],
+        "status": "yapilacak",
+        "executionType": "paralel",
+        "parallelNote": "G-6.4 görevinin 2. parçası. Diğer parçalar ortak arayüze karşı aynı anda yürür.",
+        "dependsOn": [
+          "G-5.5"
+        ],
+        "startDay": 126,
+        "durationDays": 26,
+        "effortHours": 12,
+        "priority": "kritik",
+        "hypothesis": "Genel",
+        "deliverable": "Rollback ve anti-rollback modülü",
+        "sprintStart": 10,
+        "sprintEnd": 11
       },
       {
         "id": "G-6.4a",
@@ -1527,7 +2113,7 @@
         "status": "yapilacak",
         "executionType": "paralel",
         "dependsOn": [
-          "G-6.4"
+          "G-6.4/1"
         ],
         "startDay": 159,
         "durationDays": 9,
@@ -1549,15 +2135,16 @@
         "status": "yapilacak",
         "executionType": "paralel",
         "dependsOn": [
-          "G-6.4"
+          "G-6.4/1",
+          "G-6.4/2"
         ],
-        "startDay": 159,
+        "startDay": 145,
         "durationDays": 9,
         "effortHours": 8,
         "priority": "normal",
         "hypothesis": "Genel",
-        "sprintStart": 12,
-        "sprintEnd": 12,
+        "sprintStart": 11,
+        "sprintEnd": 11,
         "description": "Update kaynak tüketimi ve çoklu node performans ölçümleri Eş inceleme/çapraz çalışma görevi (G-6.4b); ana görev: G-6.4.",
         "deliverable": "Update kaynak tüketimi ve çoklu node performans ölçümleri",
         "parallelNote": "Ana görevle iç içe yürür."
@@ -1596,7 +2183,7 @@
     ];
 
     return {
-      version: 2,
+      version: 3,
       projectStartDate: start,
       totalDurationDays: 210,
       activeMemberId: 'all',
@@ -1610,18 +2197,18 @@
   const SPRINT_PLAN = [
     { sprintNo: 1, phase: 'İP 1', weeks: 'Hafta 1–2', scope: 'G-1.1 mimari/mesaj şeması başlangıcı; G-1.2 güvenlik ve veri modeli; G-1.3 ham iş yükü incelemesi; G-1.5 veri kalite kuralları başlangıcı', gate: 'Üç veri kaynağı/şema alanı üzerinde uzlaşma; veri kalite kontrol listesi; modül sözleşmelerinin taslağı.' },
     { sprintNo: 2, phase: 'İP 1', weeks: 'Hafta 3–4', scope: 'G-1.3 iş yükü boru hattı/pilot; G-1.4 algoritma karşılaştırma planı; G-1.5 validated dataset ilk sürümü; G-1.1/G-1.2 tasarım kapatma', gate: 'Doğrulanmış ilk workload, sentetik bilinen-sonuç testleri ve onaylı mimari/veri sözleşmesi.' },
-    { sprintNo: 3, phase: 'İP 2', weeks: 'Hafta 5–6', scope: 'G-2.1 task lifecycle/yerel teklif/idempotency; G-2.2 quorum/lease/epoch tasarımı ve ilk uygulama', gate: 'Görev yaşam döngüsü ve sahiplik protokolünün ilk uçtan uca taslağı.' },
-    { sprintNo: 4, phase: 'İP 2', weeks: 'Hafta 7–8', scope: 'G-2.2 fencing tamamlaması; G-2.3 coordinator loss/partition testleri; G-2.1 entegrasyon ve hata testleri', gate: 'Ağ bölünmesinde rutin ve kritik görev davranışlarının doğrulanması.' },
-    { sprintNo: 5, phase: 'İP 3', weeks: 'Hafta 9–10', scope: 'G-3.1 δ-CRDT/event log; G-3.2 blok deposu tasarımı; G-3.3 aktarım politikası gereksinimleri', gate: 'Görev durumu, event ve blob veri tiplerinin ayrılması; senkronizasyon prototipi.' },
-    { sprintNo: 6, phase: 'İP 3', weeks: 'Hafta 11–12', scope: 'G-3.2 parçalı aktarım/hash; G-3.3 H2 politikaları; G-3.1 çakışma ve yeniden katılım testleri', gate: 'Kısa temas penceresinde eksik girdiyi önceliklendiren ilk deney.' },
-    { sprintNo: 7, phase: 'İP 4', weeks: 'Hafta 13–14', scope: 'G-4.1 Docker/netem; G-4.2 referans algoritmalar; G-4.3 özgün atama modelinin ilk sürümü', gate: 'Aynı workload/trace ile tekrarlanabilir algoritma ve ağ simülasyonu.' },
-    { sprintNo: 8, phase: 'İP 4', weeks: 'Hafta 15–16', scope: 'G-4.2 algoritma karşılaştırması; G-4.3 H1 ve ablasyon; G-4.1 hata senaryoları', gate: 'H1 için ilk karşılaştırmalı sonuçlar ve ölçüm kayıtları.' },
-    { sprintNo: 9, phase: 'İP 5', weeks: 'Hafta 17–18', scope: 'G-5.1 CA/sertifika/CRL; G-5.2 klasik/hibrit/PQC prototipi; G-5.5 Secure Update tasarımı', gate: 'Kimlik doğrulama ve imzalı update paket sözleşmesi.' },
-    { sprintNo: 10, phase: 'İP 5', weeks: 'Hafta 19–20', scope: 'G-5.2/G-5.4 PQC ölçümleri; G-5.3 donanım köprüsü hazırlığı; G-5.6 update dağıtım simülasyonu', gate: 'PQC maliyet verileri ve kesintili ağda paket indirme/staging prototipi.' },
-    { sprintNo: 11, phase: 'İP 6', weeks: 'Hafta 21–22', scope: 'G-6.1 entegrasyon; G-6.2 deney koşucusu; G-6.4 update kurulum/rollback testleri; G-5.3 fiziksel bağlantı hazırlığı', gate: '4–8 node üzerinde bütünleşik middleware ve update testleri.' },
-    { sprintNo: 12, phase: 'İP 6', weeks: 'Hafta 23–24', scope: 'G-6.1 hata/saldırı senaryoları; G-6.2 H1/H2/H3 tekrarları; G-6.4 anti-rollback/health-check doğrulaması', gate: 'Ana hipotezler için simülasyon sonuçları; fiziksel test geçiş kararı.' },
-    { sprintNo: 13, phase: 'İP 6 / İP 7', weeks: 'Hafta 25–26', scope: 'G-5.3 ve G-6.3 fiziksel prototip; G-7.2 ikincil ölçek simülasyonu; G-7.1 HDC yalnızca ana testler hazırsa', gate: 'SBC + ESP32-C6 fiziksel doğrulaması; ölçek/HDC ek sonuçları.' },
-    { sprintNo: 14, phase: 'İP 7', weeks: 'Hafta 27–28', scope: 'G-6.2 sonuçların son analizi; G-7.3 açık kaynak paketi/rapor/bildiri; eksik fiziksel ve simülasyon tekrarları', gate: 'Tekrarlanabilir yayın paketi, sonuç raporu, demo ve kapanış.' },
+    { sprintNo: 3, phase: 'İP 1 / İP 2 / İP 3', weeks: 'Hafta 5–6', scope: 'G-2.1, G-2.2, G-3.1/1, G-3.1/2', gate: 'Kimlik (source_incarnation_id) ve kanonik özet kararı verildi; G-1.3a bitti.' },
+    { sprintNo: 4, phase: 'İP 1 / İP 2 / İP 3', weeks: 'Hafta 7–8', scope: 'G-2.1, G-2.2, G-3.1/1, G-3.1/2, G-3.2/1, G-3.2/2', gate: 'Quorum, blok deposu, CRDT ve olay günlüğü arayüzleri main’de; G-1.5 ve G-2.2 bitti.' },
+    { sprintNo: 5, phase: 'İP 2 / İP 3 / İP 4', weeks: 'Hafta 9–10', scope: 'G-2.3/1, G-2.3/2, G-3.1/1, G-3.2/1, G-3.2/2, G-3.3/1, G-4.1/1', gate: 'Netem ortamı ve blok deposu çalışıyor; bölünme testleri geçti.' },
+    { sprintNo: 6, phase: 'İP 2 / İP 3 / İP 4', weeks: 'Hafta 11–12', scope: 'G-2.3/1, G-3.3/1, G-3.3/2, G-4.1/2, G-4.2/1, G-4.2/2', gate: 'Uyarlanabilir politika ve hata senaryosu koşucusu hazır.' },
+    { sprintNo: 7, phase: 'İP 3 / İP 4 / İP 5', weeks: 'Hafta 13–14', scope: 'G-3.3/3, G-4.2/1, G-4.2/3, G-4.2/4, G-4.3/1, G-5.1/1, G-5.5', gate: 'H2 ön deneyi yapıldı; Statik, Greedy, HEFT, CBBA ve CC-OPI aynı izlerde çalışıyor.' },
+    { sprintNo: 8, phase: 'İP 4 / İP 5', weeks: 'Hafta 15–16', scope: 'G-4.3/1, G-4.3/2, G-5.1/2, G-5.2/1, G-5.3/1', gate: 'Özgün atama ve imzalı CRL hazır; cihazlar 15 Mart’a kadar elde.' },
+    { sprintNo: 9, phase: 'İP 4 / İP 5 / İP 6', weeks: 'Hafta 17–18', scope: 'G-4.3/3, G-5.2/1, G-5.2/2, G-5.3/1, G-5.6, G-6.4/1', gate: 'H1 ablasyonu yapıldı; üç kripto profili ve oturum sürdürme çalışıyor.' },
+    { sprintNo: 10, phase: 'İP 5 / İP 6', weeks: 'Hafta 19–20', scope: 'G-5.3/1, G-5.3/2, G-5.3/3, G-5.4/1, G-5.6, G-6.4/1, G-6.4/2', gate: 'PQC maliyet verileri ve fiziksel düzenek hazır.' },
+    { sprintNo: 11, phase: 'İP 5 / İP 6', weeks: 'Hafta 21–22', scope: 'G-5.4/2, G-6.1/1, G-6.1/2, G-6.1/3, G-6.4/2', gate: 'Bütünleşik middleware ve H3 ölçümü; fiziksel deneye geçiş kararı.' },
+    { sprintNo: 12, phase: 'İP 6', weeks: 'Hafta 23–24', scope: 'G-6.2/1, G-6.3/1, G-6.3/2, G-6.3/3', gate: 'Fiziksel deneyler başladı; 30 tekrar koşuyor.' },
+    { sprintNo: 13, phase: 'İP 6 / İP 7', weeks: 'Hafta 25–26', scope: 'G-6.2/1, G-6.2/2, G-6.3/1, G-6.3/2, G-6.3/3, G-7.2', gate: 'Fiziksel deneyler 24 Mayıs’a kadar bitti.' },
+    { sprintNo: 14, phase: 'İP 6 / İP 7', weeks: 'Hafta 27–28', scope: 'G-6.2/2, G-7.1, G-7.2, G-7.3/1, G-7.3/2, G-7.3/3', gate: 'İstatistik, HDC ve ölçek sonuçları; ardından sonuç raporu ve kapanış.' },
   ];
 
   const DATA_QUALITY_CRITERIA = [
@@ -1671,6 +2258,8 @@
   };
 
   const REVISION_RISKS = [
+    'Bu paylaşımda İP 2’de Fatmanur (G-2.3/2), İP 3’te Sıla (G-3.3/1) ve İP 4’te Hilal (G-4.1/2, G-4.2/3, G-4.3/2) önerinin 3.1 tablosunda yazmadıkları iş paketlerinde de çalışır; danışmana sorulmalıdır.',
+    'Önerinin ilk hedefindeki tek koordinatörlü ve tamamen dağıtık referans karşılaştırmasının ayrı görevi yoktur; G-4.2 kapsamına eklenip süresi ekipçe belirlenmelidir.',
     'G-1.5, G-5.5, G-5.6 ve G-6.4 bağımlılıkları ve kapsamı ekipçe ve danışmanla (TÜBİTAK önerisi uyumu açısından) teyit edilmelidir.',
     'Linux middleware güncellemesi ile ESP32-C6 firmware OTA güncellemesi aynı şey değildir; ESP32 bootloader, OTA partition, imza ve rollback desteği ayrıca incelenmelidir. Docker simülasyonu gerçek flash/güç kesintisini kanıtlamaz.',
     'Fiziksel cihaz temini gecikirse simülasyon devam eder; fiziksel testler öncelikli temel senaryolarla sınırlandırılır.',
